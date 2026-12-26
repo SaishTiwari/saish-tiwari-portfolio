@@ -50,48 +50,14 @@
   window.addEventListener("resize", updateProgress, { passive: true });
   updateProgress();
 
-  /* ---------------- HERO STAGE TABS ---------------- */
-  const stageTabs = [...document.querySelectorAll(".stage-tab")];
-  const stagePanels = [...document.querySelectorAll(".stage-panel")];
-  const heroCaption = document.getElementById("hero-caption");
-
-  function activateTab(tab) {
-    stageTabs.forEach((btn) => {
-      const active = btn === tab;
-      btn.classList.toggle("is-active", active);
-      btn.setAttribute("aria-selected", String(active));
-      btn.tabIndex = active ? 0 : -1;
-    });
-    const targetId = tab.getAttribute("aria-controls");
-    stagePanels.forEach((panel) => {
-      const match = panel.id === targetId;
-      panel.hidden = !match;
-      panel.classList.toggle("is-active", match);
-    });
-    if (heroCaption && tab.dataset.caption) {
-      heroCaption.textContent = tab.dataset.caption;
-    }
-  }
-
-  stageTabs.forEach((tab, idx) => {
-    tab.addEventListener("click", () => activateTab(tab));
-    tab.addEventListener("keydown", (e) => {
-      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-      e.preventDefault();
-      const next = stageTabs[(idx + (e.key === "ArrowRight" ? 1 : -1) + stageTabs.length) % stageTabs.length];
-      activateTab(next);
-      next.focus();
-    });
-  });
-
-  /* ---------------- HERO INTERACTIVE CLIENT APP SWITCHER ---------------- */
+  /* ---------------- HERO CLIENT APP SWITCHER ---------------- */
   const clientApps = {
     csd: {
       front: "assets/csd-profile.jpg",
       back: "assets/csd-vehicles.jpg",
       alt: "Connect Smart Drive chauffeur app showing driver profile, earnings, and vehicle management",
       title: "Connect Smart Drive",
-      sub: "Chauffeur operations · Australia, France & UK",
+      sub: "CoreDreams client app · Australia, France & UK",
       slide: "3"
     },
     slyyk: {
@@ -99,7 +65,7 @@
       back: "assets/slyyk-fare.webp",
       alt: "SLYYK ride booking app showing vehicle categories and fare options",
       title: "SLYYK",
-      sub: "Ride booking & fare preferences · Australia",
+      sub: "CoreDreams client app · Australia",
       slide: "4"
     },
     amheer: {
@@ -107,23 +73,21 @@
       back: "assets/amheer-map.webp",
       alt: "Amheer chauffeur app showing luxury vehicle selection and map booking",
       title: "Amheer",
-      sub: "Premium chauffeur reservations · France & UK",
+      sub: "CoreDreams client app · France & UK",
       slide: "6"
     }
   };
 
-  const appChips = [...document.querySelectorAll(".app-chip")];
+  const appChips = [...document.querySelectorAll(".app-chip[data-app]")];
   const frontImg = document.getElementById("hero-phone-front-img");
   const backImg = document.getElementById("hero-phone-back-img");
   const phoneTrigger = document.getElementById("hero-phone-trigger");
-  const inspectBtn = document.getElementById("hero-inspect-btn");
   const appTitle = document.getElementById("hero-app-title");
   const appSub = document.getElementById("hero-app-sub");
 
   appChips.forEach((chip) => {
     chip.addEventListener("click", () => {
-      const key = chip.dataset.app;
-      const app = clientApps[key];
+      const app = clientApps[chip.dataset.app];
       if (!app) return;
 
       appChips.forEach((btn) => {
@@ -139,9 +103,8 @@
       if (backImg) backImg.src = app.back;
       if (phoneTrigger) {
         phoneTrigger.dataset.slide = app.slide;
-        phoneTrigger.setAttribute("aria-label", `Enlarge ${app.title} app screens`);
+        phoneTrigger.setAttribute("aria-label", `Enlarge ${app.title} screens`);
       }
-      if (inspectBtn) inspectBtn.dataset.slide = app.slide;
       if (appTitle) appTitle.textContent = app.title;
       if (appSub) appSub.textContent = app.sub;
       announce(`Previewing ${app.title}`);
@@ -152,14 +115,12 @@
   const bojhViews = {
     live: {
       src: "assets/bojh-live-ai.jpg",
-      alt: "Bojh Kathmandu live map tracking with bilingual Nepali notification and smart delivery request parser",
-      caption: "Live Kathmandu map tracking, Nepali status notifications & Romanized Nepali booking parser.",
+      alt: "Bojh live map tracking with Nepali notification and delivery request parser",
       slide: "0"
     },
     booking: {
       src: "assets/bojh-preview.webp",
-      alt: "Bojh vehicle selection, route fare estimation, and driver matching screens",
-      caption: "Vehicle tier selection (2T–8T), Google Maps upfront NPR fare estimate & live driver matching.",
+      alt: "Bojh vehicle selection, fare estimate, and driver matching screens",
       slide: "1"
     }
   };
@@ -167,7 +128,6 @@
   const bojhChips = [...document.querySelectorAll("[data-bojh-view]")];
   const bojhImg = document.getElementById("bojh-preview-img");
   const bojhTrigger = document.getElementById("bojh-preview-trigger");
-  const bojhCaption = document.getElementById("bojh-preview-caption");
 
   bojhChips.forEach((chip) => {
     chip.addEventListener("click", () => {
@@ -183,47 +143,6 @@
         bojhImg.alt = view.alt;
       }
       if (bojhTrigger) bojhTrigger.dataset.slide = view.slide;
-      if (bojhCaption) bojhCaption.textContent = view.caption;
-      announce(`Showing Bojh ${chip.textContent}`);
-    });
-  });
-
-  /* ---------------- ROLE LENS FILTER ---------------- */
-  const lensNotes = {
-    all: "Showing all projects across backend systems, full-stack & AI, cloud CI/CD, and product discovery.",
-    systems: "Backend & Systems focus — Java 21 failure detection, policy recovery, Node.js APIs, and Socket.IO real-time events.",
-    fullstack: "Full-Stack & AI focus — React, Flutter, Node.js, Spring Boot, PostgreSQL/MongoDB, and GPT-4o-mini structured parsing.",
-    devops: "Cloud & CI/CD focus — Docker containers, GitHub Actions pipelines, Maven Central releases, and Neon/Render deployments.",
-    product: "Product & Research focus — 50+ Kathmandu SMB interviews, Nepal market-gap positioning (Pathao/inDrive/Yango vs. Bojh), and iterative testing."
-  };
-
-  const lensPills = [...document.querySelectorAll(".lens-pill")];
-  const projectCards = [...document.querySelectorAll(".project-card[data-lenses]")];
-  const lensNote = document.getElementById("lens-note");
-
-  lensPills.forEach((pill) => {
-    pill.addEventListener("click", () => {
-      const lens = pill.dataset.lens || "all";
-      lensPills.forEach((btn) => {
-        const active = btn === pill;
-        btn.classList.toggle("is-active", active);
-        btn.setAttribute("aria-pressed", String(active));
-      });
-
-      projectCards.forEach((card) => {
-        if (lens === "all") {
-          card.classList.remove("is-dimmed", "is-highlighted");
-          return;
-        }
-        const lenses = (card.dataset.lenses || "").split(/\s+/);
-        const isMatch = lenses.includes(lens);
-        card.classList.toggle("is-highlighted", isMatch);
-        card.classList.toggle("is-dimmed", !isMatch);
-      });
-
-      if (lensNote && lensNotes[lens]) {
-        lensNote.textContent = lensNotes[lens];
-      }
     });
   });
 
@@ -249,14 +168,14 @@
   /* ---------------- LIGHTBOX GALLERY ---------------- */
   const gallery = document.getElementById("gallery-dialog");
   const slides = [
-    { image: "bojh-live-ai.jpg", title: "Bojh · Live tracking & bilingual AI request parsing", description: "Kathmandu map-pin route tracking with Nepali/English driver notifications and Romanized Nepali to structured JSON booking.", type: "Bojh product screens" },
-    { image: "bojh-preview.webp", title: "Bojh · Vehicle selection, upfront NPR fare & driver matching", description: "2T–8T commercial vehicle tiers, distance-based fare estimate via Google Maps, and live driver matching.", type: "Bojh product screens" },
-    { image: "banana-quiz-preview.jpg", title: "Banana Quiz · Full-stack interactive puzzle platform", description: "Classic, Journey, Daily Banana, and Battle modes backed by Spring Boot server-side answer validation and PostgreSQL on Neon.", type: "Banana Quiz web app" },
-    { image: "csd-product.webp", title: "Connect Smart Drive · Chauffeur app", description: "Official public app-guide image showing driver profile, vehicle registration, and document upload.", type: "Official client product imagery" },
+    { image: "bojh-live-ai.jpg", title: "Bojh · Live tracking & Nepali AI", description: "Kathmandu map-pin route tracking, Nepali driver updates, and Romanized Nepali booking parser.", type: "Bojh prototype" },
+    { image: "bojh-preview.webp", title: "Bojh · Booking, fares & driver matching", description: "Vehicle tiers (2T–8T), distance-based NPR fare estimate, and live driver search.", type: "Bojh prototype" },
+    { image: "banana-quiz-preview.jpg", title: "Banana Quiz · Web application", description: "Classic, Journey, Daily Banana, and Battle modes backed by Spring Boot and PostgreSQL.", type: "Banana Quiz" },
+    { image: "csd-product.webp", title: "Connect Smart Drive · Chauffeur app", description: "Official public app-guide image showing driver profile, vehicle list, and document upload.", type: "Official client product imagery" },
     { image: "slyyk-vehicle.webp", title: "SLYYK · Vehicle selection", description: "Official App Store product preview.", type: "Official client product imagery" },
     { image: "slyyk-fare.webp", title: "SLYYK · Fare preferences", description: "Official App Store product preview.", type: "Official client product imagery" },
-    { image: "amheer-vehicle.webp", title: "Amheer · Premium vehicle selection", description: "Official App Store product preview.", type: "Official client product imagery" },
-    { image: "amheer-map.webp", title: "Amheer · Booking and flight information", description: "Official App Store product preview.", type: "Official client product imagery" }
+    { image: "amheer-vehicle.webp", title: "Amheer · Vehicle selection", description: "Official App Store product preview.", type: "Official client product imagery" },
+    { image: "amheer-map.webp", title: "Amheer · Booking map", description: "Official App Store product preview.", type: "Official client product imagery" }
   ];
 
   const dotsContainer = document.getElementById("gallery-dots");
@@ -292,7 +211,7 @@
   function showSlide(pos) {
     current = (pos + activeSlides.length) % activeSlides.length;
     const slide = slides[activeSlides[current]];
-    const type = slide.type || "Bojh prototype";
+    const type = slide.type || "Gallery";
     if (titleEl) titleEl.textContent = slide.title;
     if (typeEl) typeEl.textContent = type;
     if (imgEl) {

@@ -638,16 +638,33 @@ button, a, summary {
   color: var(--muted);
 }
 
-.stage-link {
-  border: 0;
-  background: none;
-  padding: 4px 0;
-  font-size: 0.8125rem;
+.zoom-cue {
+  font-size: 0.78rem;
   font-weight: 700;
-  color: var(--accent-text);
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  color: var(--muted);
   white-space: nowrap;
+}
+
+.client-summary {
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.client-built {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--body);
+  flex: 1;
+}
+.client-built strong {
+  color: var(--ink);
+}
+
+.case-two-col {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
 }
 
 /* Hero Systems & Bojh Tab Panels */
@@ -2280,8 +2297,8 @@ button, a, summary {
     align-self: center;
   }
 
-  .market-gap-grid {
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  .case-two-col {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 28px;
   }
   .phoenix-case-grid,

@@ -1,4 +1,4 @@
-name: Validate & Deploy Portfolio to GitHub Pages
+name: Validate & Deploy Portfolio to Vercel
 
 on:
   push:
@@ -9,14 +9,9 @@ on:
       - main
   workflow_dispatch:
 
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-
 concurrency:
-  group: pages
-  cancel-in-progress: false
+  group: vercel-deploy-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   validate:
@@ -35,6 +30,7 @@ jobs:
               "index.html",
               "styles.css",
               "script.js",
+              "vercel.json",
               "assets/saish-tiwari-resume.pdf",
               "assets/social-preview.jpg",
               "assets/favicon.png",
@@ -43,15 +39,12 @@ jobs:
 
           with open("index.html", encoding="utf-8") as f:
               html = f.read()
-
-          # Check every local src/href reference inside index.html
           for ref in re.findall(r'(?:src|href)="([^"]+)"', html):
               if ref.startswith(("http://", "https://", "mailto:", "#")):
                   continue
               if not os.path.exists(ref):
                   missing.append(f"index.html -> {ref}")
 
-          # Check every gallery image referenced in script.js
           with open("script.js", encoding="utf-8") as f:
               js = f.read()
           for img in re.findall(r'image:\s*"([^"]+)"', js):
@@ -59,7 +52,6 @@ jobs:
               if not os.path.isfile(path):
                   missing.append(f"script.js -> {path}")
 
-          # Check every font referenced in styles.css
           with open("styles.css", encoding="utf-8") as f:
               css = f.read()
           for font in re.findall(r'url\("([^"]+)"\)', css):
@@ -78,26 +70,52 @@ jobs:
       - name: Check JavaScript syntax
         run: node --check script.js
 
-  deploy:
-    name: Deploy to GitHub Pages
+  deploy-preview:
+    name: Deploy Preview (PR)
     needs: validate
-    if: github.event_name != 'pull_request'
+    if: github.event_name == 'pull_request' && secrets.VERCEL_TOKEN != ''
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Configure Pages
-        uses: actions/configure-pages@v5
+      - name: Install Vercel CLI
+        run: npm install -g vercel@41
 
-      - name: Upload site artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: .
+      - name: Pull Vercel preview configuration
+        run: vercel pull --yes --environment=preview
 
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Build preview output
+        run: vercel build
+
+      - name: Deploy preview to Vercel
+        run: vercel deploy --prebuilt
+
+  deploy-production:
+    name: Deploy Production (main)
+    needs: validate
+    if: github.event_name != 'pull_request' && secrets.VERCEL_TOKEN != ''
+    runs-on: ubuntu-latest
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Vercel CLI
+        run: npm install -g vercel@41
+
+      - name: Pull Vercel production configuration
+        run: vercel pull --yes --environment=production
+
+      - name: Build production output
+        run: vercel build --prod
+
+      - name: Deploy production to Vercel
+        run: vercel deploy --prebuilt --prod

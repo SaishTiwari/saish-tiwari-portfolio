@@ -2,7 +2,7 @@
 
 Personal portfolio website for Saish Tiwari (Software Engineer · Product & Full-Lifecycle Delivery).
 
-- **Live site:** https://saish-tiwari-portfolio.vercel.app/
+- **Live site:** https://saishtiwari.com.np/ (Vercel mirror: https://saish-tiwari-portfolio.vercel.app/)
 - **Repository:** https://github.com/SaishTiwari/saish-tiwari-portfolio
 - **Stack:** Semantic HTML5, modern CSS (12-column editorial grid, light/dark themes, self-hosted `Space Grotesk` & `Inter`), zero-dependency vanilla JS, Vercel hosting + GitHub Actions CI.
 

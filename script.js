@@ -23,7 +23,7 @@
       themeBtn.setAttribute("aria-pressed", String(!isLight));
     }
     if (themeMeta) {
-      themeMeta.content = isLight ? "#FAFAF7" : "#0F1115";
+      themeMeta.content = isLight ? "#F2EFE7" : "#0D1B2A";
     }
   }
 
@@ -37,6 +37,18 @@
     } catch {}
     announce(next === "dark" ? "Dark theme enabled" : "Light theme enabled");
   });
+
+  /* ---------------- READING PROGRESS BAR ---------------- */
+  const progressBar = document.getElementById("progress-bar");
+  const updateProgress = () => {
+    if (!progressBar) return;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+    progressBar.style.width = pct.toFixed(1) + "%";
+  };
+  window.addEventListener("scroll", updateProgress, { passive: true });
+  window.addEventListener("resize", updateProgress, { passive: true });
+  updateProgress();
 
   /* ---------------- HERO STAGE TABS ---------------- */
   const stageTabs = [...document.querySelectorAll(".stage-tab")];
@@ -72,9 +84,82 @@
     });
   });
 
+  /* ---------------- HERO INTERACTIVE CLIENT APP SWITCHER ---------------- */
+  const clientApps = {
+    csd: {
+      front: "assets/csd-profile.jpg",
+      back: "assets/csd-vehicles.jpg",
+      alt: "Connect Smart Drive chauffeur app showing driver profile, earnings, and vehicle management",
+      title: "Connect Smart Drive",
+      sub: "Chauffeur operations · Australia, France & UK",
+      slide: "10"
+    },
+    slyyk: {
+      front: "assets/slyyk-vehicle.webp",
+      back: "assets/slyyk-fare.webp",
+      alt: "SLYYK ride booking app showing vehicle categories and fare options",
+      title: "SLYYK",
+      sub: "Ride booking & fare preferences · Australia",
+      slide: "11"
+    },
+    amheer: {
+      front: "assets/amheer-vehicle.webp",
+      back: "assets/amheer-map.webp",
+      alt: "Amheer chauffeur app showing luxury vehicle selection and map booking",
+      title: "Amheer",
+      sub: "Premium chauffeur reservations · France & UK",
+      slide: "13"
+    }
+  };
+
+  const appChips = [...document.querySelectorAll(".app-chip")];
+  const frontImg = document.getElementById("hero-phone-front-img");
+  const backImg = document.getElementById("hero-phone-back-img");
+  const phoneTrigger = document.getElementById("hero-phone-trigger");
+  const inspectBtn = document.getElementById("hero-inspect-btn");
+  const appTitle = document.getElementById("hero-app-title");
+  const appSub = document.getElementById("hero-app-sub");
+
+  appChips.forEach((chip) => {
+    chip.addEventListener("click", () => {
+      const key = chip.dataset.app;
+      const app = clientApps[key];
+      if (!app) return;
+
+      appChips.forEach((btn) => {
+        const active = btn === chip;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-pressed", String(active));
+      });
+
+      if (frontImg) {
+        frontImg.src = app.front;
+        frontImg.alt = app.alt;
+      }
+      if (backImg) backImg.src = app.back;
+      if (phoneTrigger) {
+        phoneTrigger.dataset.slide = app.slide;
+        phoneTrigger.setAttribute("aria-label", `Enlarge ${app.title} app screens`);
+      }
+      if (inspectBtn) inspectBtn.dataset.slide = app.slide;
+      if (appTitle) appTitle.textContent = app.title;
+      if (appSub) appSub.textContent = app.sub;
+      announce(`Previewing ${app.title}`);
+    });
+  });
+
   /* ---------------- ROLE LENS FILTER ---------------- */
+  const lensNotes = {
+    all: "Showing all projects across backend systems, full-stack & AI, cloud CI/CD, and user research.",
+    systems: "Backend & Systems focus — Java 21 failure detection, policy recovery, Node.js APIs, and Socket.IO real-time events.",
+    fullstack: "Full-Stack & AI focus — React, Flutter, Node.js, Spring Boot, PostgreSQL/MongoDB, and GPT-4o-mini structured parsing.",
+    devops: "Cloud & CI/CD focus — Docker containers, GitHub Actions pipelines, Maven Central releases, and Neon/Render deployments.",
+    product: "Product & Research focus — 50+ customer interviews, structured survey evidence, and iterative field testing."
+  };
+
   const lensPills = [...document.querySelectorAll(".lens-pill")];
   const projectCards = [...document.querySelectorAll(".project-card[data-lenses]")];
+  const lensNote = document.getElementById("lens-note");
 
   lensPills.forEach((pill) => {
     pill.addEventListener("click", () => {
@@ -85,25 +170,20 @@
         btn.setAttribute("aria-pressed", String(active));
       });
 
-      let matchCount = 0;
       projectCards.forEach((card) => {
         if (lens === "all") {
           card.classList.remove("is-dimmed", "is-highlighted");
-          matchCount++;
           return;
         }
         const lenses = (card.dataset.lenses || "").split(/\s+/);
         const isMatch = lenses.includes(lens);
         card.classList.toggle("is-highlighted", isMatch);
         card.classList.toggle("is-dimmed", !isMatch);
-        if (isMatch) matchCount++;
       });
 
-      announce(
-        lens === "all"
-          ? "Showing all selected projects"
-          : `Highlighting ${matchCount} matching project${matchCount === 1 ? "" : "s"}`
-      );
+      if (lensNote && lensNotes[lens]) {
+        lensNote.textContent = lensNotes[lens];
+      }
     });
   });
 
@@ -268,7 +348,7 @@
             }
           });
         },
-        { threshold: 0.06 }
+        { threshold: 0.01, rootMargin: "0px 0px 80px 0px" }
       );
 
       revealEls.forEach((el) => {

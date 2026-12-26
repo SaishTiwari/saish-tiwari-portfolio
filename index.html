@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Saish Tiwari — Product-minded software engineer. 2+ years turning customer needs into tested, shipped software across mobile, backend, full-stack, AI, and cloud CI/CD. Open to SWE, FDE, full-stack, backend, and product engineering roles across the US.">
-  <meta name="theme-color" content="#FAFAF7">
+  <meta name="theme-color" content="#F2EFE7">
   <meta property="og:title" content="Saish Tiwari — Software Engineer · Product &amp; Full-Lifecycle Delivery">
   <meta property="og:description" content="From customer discovery to tested, shipped software across mobile, backend, full-stack, AI, and cloud CI/CD.">
   <meta property="og:type" content="website">
@@ -37,6 +37,7 @@
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
+    <div class="reading-progress" aria-hidden="true"><span id="progress-bar"></span></div>
     <div class="shell nav-bar">
       <a class="wordmark" href="#home" aria-label="Saish Tiwari home">Saish Tiwari<span>.</span></a>
       <nav class="site-nav" aria-label="Main navigation">
@@ -47,8 +48,8 @@
       </nav>
       <div class="nav-actions">
         <button class="icon-btn theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch color theme">
-          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"/></svg>
-          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
         </button>
         <a class="btn btn-primary btn-sm" href="assets/saish-tiwari-resume.pdf" target="_blank" rel="noopener">Resume</a>
       </div>
@@ -60,12 +61,9 @@
     <section class="shell hero" id="home" aria-labelledby="hero-headline">
       <div class="hero-copy">
         <p class="eyebrow">Software Engineer · Product &amp; Full-Lifecycle Delivery</p>
-        <h1 id="hero-headline">I take ideas from customer calls to <span>shipped software.</span></h1>
-        <p class="hero-lead">2+ years delivering commercial software at CoreDreams for clients in Australia, France, and the UK — combining product discovery and stakeholder communication with mobile, backend, full-stack, AI, and CI/CD engineering.</p>
-        <p class="availability">
-          <span class="status-dot" aria-hidden="true"></span>
-          <span>Open to new-grad &amp; junior SWE, Forward-Deployed, Full-Stack, Backend, and Product Engineering roles · Anywhere in the US</span>
-        </p>
+        <h1 id="hero-headline">From customer conversations to tested, shipped software.</h1>
+        <p class="hero-lead">Over two years at CoreDreams, I worked directly with international clients in Australia, France, and the UK — turning messy workflows into scoped requirements, working code, and reliable releases across mobile, backend, full-stack, AI, and CI/CD.</p>
+        <p class="availability">Chantilly, VA · Open to SWE, Forward-Deployed, Full-Stack, Backend &amp; Product Engineering roles anywhere in the US.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="assets/saish-tiwari-resume.pdf" target="_blank" rel="noopener">
             <span>View resume</span>
@@ -86,34 +84,41 @@
       <figure class="hero-visual">
         <div class="hero-stage">
           <div class="stage-header">
-            <div class="stage-tabs" role="tablist" aria-label="Inspect shipped work across the stack">
-              <button class="stage-tab is-active" type="button" role="tab" id="tab-apps" aria-selected="true" aria-controls="panel-apps" data-caption="Official public app-guide imagery for CoreDreams client apps; screens may reflect later releases.">Client Apps</button>
+            <div class="stage-tabs" role="tablist" aria-label="Preview shipped work across the stack">
+              <button class="stage-tab is-active" type="button" role="tab" id="tab-apps" aria-selected="true" aria-controls="panel-apps" data-caption="Official public app-guide &amp; App Store imagery for CoreDreams client apps; screens may reflect later releases.">Client Apps</button>
               <button class="stage-tab" type="button" role="tab" id="tab-systems" aria-selected="false" aria-controls="panel-systems" data-caption="Phoenix checkout recovery verified in simulated payment-service outages, not a production benchmark.">Systems &amp; CI</button>
               <button class="stage-tab" type="button" role="tab" id="tab-fullstack" aria-selected="false" aria-controls="panel-fullstack" data-caption="AI-assisted visual reconstruction of Bojh prototype screens; original screenshots are in the app gallery.">Full-Stack &amp; AI</button>
             </div>
           </div>
 
           <div class="stage-panels">
-            <!-- Panel 1: Crisp phone mockup using real shipped app screens -->
+            <!-- Panel 1: Interactive 3-app phone preview -->
             <div class="stage-panel is-active" id="panel-apps" role="tabpanel" aria-labelledby="tab-apps">
               <div class="phone-showcase">
                 <div class="phone-frame phone-back" aria-hidden="true">
                   <div class="phone-bezel">
-                    <img src="assets/csd-vehicles.jpg" alt="" width="375" height="812" decoding="async">
+                    <img id="hero-phone-back-img" src="assets/csd-vehicles.jpg" alt="" width="375" height="812" decoding="async">
                   </div>
                 </div>
-                <button type="button" class="phone-frame phone-front" data-slide="10" aria-label="Enlarge official Connect Smart Drive chauffeur app screens">
+                <button type="button" class="phone-frame phone-front" id="hero-phone-trigger" data-slide="10" aria-label="Enlarge Connect Smart Drive chauffeur app screens">
                   <div class="phone-bezel">
-                    <img src="assets/csd-profile.jpg" alt="Connect Smart Drive chauffeur app showing driver profile, earnings, and vehicle management" width="375" height="812" fetchpriority="high" decoding="async">
+                    <img id="hero-phone-front-img" src="assets/csd-profile.jpg" alt="Connect Smart Drive chauffeur app showing driver profile, earnings, and vehicle management" width="375" height="812" fetchpriority="high" decoding="async">
                   </div>
                 </button>
               </div>
+
+              <div class="app-switcher-row" role="group" aria-label="Switch previewed client app">
+                <button type="button" class="app-chip is-active" data-app="csd" aria-pressed="true">Connect Smart Drive</button>
+                <button type="button" class="app-chip" data-app="slyyk" aria-pressed="false">SLYYK</button>
+                <button type="button" class="app-chip" data-app="amheer" aria-pressed="false">Amheer</button>
+              </div>
+
               <div class="stage-meta">
                 <div>
-                  <strong>Connect Smart Drive · SLYYK · Amheer</strong>
-                  <span>3 commercial mobility products · AU, FR &amp; UK</span>
+                  <strong id="hero-app-title">Connect Smart Drive</strong>
+                  <span id="hero-app-sub">Chauffeur operations · Australia, France &amp; UK</span>
                 </div>
-                <button type="button" class="stage-link" data-slide="10">Inspect screens</button>
+                <button type="button" class="stage-link" id="hero-inspect-btn" data-slide="10">Inspect screens</button>
               </div>
             </div>
 
@@ -137,7 +142,7 @@
               <div class="stage-meta">
                 <div>
                   <strong>Phoenix Framework</strong>
-                  <span>Verified in simulated checkout outages</span>
+                  <span>Self-healing Java library verified in simulated outages</span>
                 </div>
                 <a class="stage-link" href="#phoenix">Jump to project</a>
               </div>
@@ -157,16 +162,8 @@
               </div>
             </div>
           </div>
-
-          <ol class="lifecycle-bar" aria-label="End-to-end delivery lifecycle">
-            <li><span>01</span>Discover</li>
-            <li><span>02</span>Scope</li>
-            <li><span>03</span>Build</li>
-            <li><span>04</span>Test</li>
-            <li><span>05</span>Ship</li>
-          </ol>
         </div>
-        <figcaption id="hero-caption">Official public app-guide imagery for CoreDreams client apps; screens may reflect later releases.</figcaption>
+        <figcaption id="hero-caption">Official public app-guide &amp; App Store imagery for CoreDreams client apps; screens may reflect later releases.</figcaption>
       </figure>
     </section>
 
@@ -207,25 +204,18 @@
           <div class="experience-role-col">
             <h3>CoreDreams Innovation</h3>
             <p class="role-title">Software Engineer · Client Solutions &amp; Product Delivery</p>
-            <p class="role-scope">Mobile engineering (iOS), client discovery &amp; cross-functional release ownership across Australia, France, and the UK.</p>
+            <p class="role-scope">Client discovery, cross-functional coordination, mobile engineering, and release management across Australia, France, and the UK.</p>
           </div>
           <ul class="outcome-list">
-            <li>Translated requirements discovery and payment/booking workflows with international clients and PMs into clear user stories, MVP scope, and Jira tasks for design, engineering, and QA.</li>
-            <li>Led client-facing mobile delivery for 2–3 developers inside a 15+ person cross-functional team, building Swift/SwiftUI (MVVM) features across maps, driver earnings, Stripe payments, Firebase Authentication, and Crashlytics.</li>
-            <li>Owned TestFlight beta cycles, defect triage, and App Store releases across three live commercial chauffeur and limousine booking platforms.</li>
+            <li>Mapped booking and payment workflows directly with international clients and project managers, turning business pain points into user stories, MVP scope, and Jira tasks for design, engineering, and QA.</li>
+            <li>Led client-facing mobile delivery for 2–3 developers within a 15+ person cross-functional team, building Swift/SwiftUI (MVVM) features across maps, driver earnings, Stripe payments, Firebase Authentication, and Crashlytics.</li>
+            <li>Coordinated TestFlight beta cycles with clients and QA, triaging defects and shipping releases across three live commercial chauffeur and limousine platforms.</li>
           </ul>
-        </div>
-
-        <div class="delivery-bridge" aria-label="Cross-functional delivery responsibilities">
-          <div class="bridge-step"><span>Discovery</span><p>Client calls &amp; workflow mapping</p></div>
-          <div class="bridge-step"><span>Alignment</span><p>User stories, Jira &amp; stand-ups</p></div>
-          <div class="bridge-step"><span>Engineering</span><p>SwiftUI, Stripe, Maps &amp; Firebase</p></div>
-          <div class="bridge-step"><span>Quality &amp; Release</span><p>TestFlight triage &amp; App Store ship</p></div>
         </div>
 
         <div class="clients-header">
           <h4>Shipped client products</h4>
-          <span class="client-count">3 international markets</span>
+          <span class="client-count">Click any screen to inspect</span>
         </div>
 
         <div class="client-grid">
@@ -235,7 +225,7 @@
             </button>
             <div class="client-body">
               <h5>Connect Smart Drive</h5>
-              <p>Chauffeur operations, driver earnings &amp; vehicle fleet management.</p>
+              <p>Chauffeur operations, driver earnings, and fleet document management.</p>
               <div class="inline-links">
                 <a href="https://connect-smartdrive.com/en/" target="_blank" rel="noopener">Website</a>
                 <a href="https://connect-smartdrive.com/en/guide-application-csd-chauffeur/" target="_blank" rel="noopener">App guide</a>
@@ -254,7 +244,7 @@
             </div>
             <div class="client-body">
               <h5>SLYYK</h5>
-              <p>Ride booking, fare preferences &amp; vehicle tier selection.</p>
+              <p>Ride booking, fare preferences, and vehicle category selection.</p>
               <div class="inline-links">
                 <a href="https://www.slyyk.com/" target="_blank" rel="noopener">Website</a>
                 <a href="https://apps.apple.com/au/app/slyyk/id1585798685" target="_blank" rel="noopener">App Store</a>
@@ -273,7 +263,7 @@
             </div>
             <div class="client-body">
               <h5>Amheer</h5>
-              <p>Premium chauffeur reservations, maps &amp; trip management.</p>
+              <p>Premium chauffeur reservations, booking maps, and trip management.</p>
               <div class="inline-links">
                 <a href="https://amheer.com/" target="_blank" rel="noopener">Website</a>
                 <a href="https://apps.apple.com/us/app/amheer/id1631681318?l=fr-FR" target="_blank" rel="noopener">App Store</a>
@@ -290,8 +280,8 @@
     <section class="shell section" id="projects" aria-labelledby="projects-heading">
       <header class="section-heading section-heading-wrap">
         <div>
-          <p class="section-kicker">End-to-end engineering</p>
-          <h2 id="projects-heading">Selected projects</h2>
+          <p class="section-kicker">Selected engineering work</p>
+          <h2 id="projects-heading">Projects</h2>
         </div>
         <div class="lens-bar" role="group" aria-label="Filter projects by engineering focus">
           <button class="lens-pill is-active" type="button" data-lens="all" aria-pressed="true">All</button>
@@ -301,6 +291,7 @@
           <button class="lens-pill" type="button" data-lens="product" aria-pressed="false">Product &amp; Research</button>
         </div>
       </header>
+      <p class="lens-note" id="lens-note" aria-live="polite">Showing all projects across backend systems, full-stack &amp; AI, cloud CI/CD, and user research.</p>
 
       <div class="projects-stack">
         <!-- FEATURED 1: BOJH -->
@@ -319,7 +310,7 @@
             <div class="project-copy-col">
               <p class="project-meta">2025 · Working Android prototype · Backend lead (3-person team)</p>
               <h3>Bojh</h3>
-              <p class="project-tagline">AI-enabled local logistics platform for Kathmandu's small businesses</p>
+              <p class="project-tagline">On-demand local logistics for Kathmandu's small businesses</p>
 
               <dl class="story-list">
                 <div>
@@ -332,7 +323,7 @@
                 </div>
                 <div>
                   <dt>Result</dt>
-                  <dd>Two-sided customer/driver prototype with map-pin pickup, real-time GPS tracking and live chat, plus GPT-4o-mini for Nepali/Romanized Nepali localization and structured JSON parsing.</dd>
+                  <dd>Two-sided customer/driver prototype with map-pin pickup, live GPS tracking and chat, plus GPT-4o-mini for Nepali/Romanized Nepali localization and structured JSON parsing.</dd>
                 </div>
               </dl>
 
@@ -357,7 +348,7 @@
           <details class="case-study">
             <summary>
               <span>Read case study</span>
-              <span class="summary-hint">Research, product tradeoffs &amp; AI pipeline</span>
+              <span class="summary-hint">User research, product tradeoffs &amp; AI pipeline</span>
               <span class="chevron" aria-hidden="true"></span>
             </summary>
             <div class="case-body">
@@ -758,13 +749,16 @@
       <div class="shell contact-card" data-reveal>
         <div class="contact-copy">
           <p class="section-kicker">Get in touch</p>
-          <h2 id="contact-heading">Hiring for a software role?<br><span>Let's talk.</span></h2>
-          <p>Available for SWE, Forward-Deployed, Full-Stack, Backend, DevOps, and Product Engineering conversations anywhere in the US.</p>
+          <h2 id="contact-heading">Hiring for a software role?<br>Let's talk.</h2>
+          <p>Always happy to chat about SWE, Forward-Deployed, Full-Stack, Backend, DevOps, or Product Engineering teams anywhere in the US.</p>
         </div>
         <div class="contact-actions">
           <a class="contact-email-btn" href="mailto:tiwarisaish381@gmail.com">
-            <span class="email-cta-label">Email me</span>
-            <span class="email-cta-addr">tiwarisaish381@gmail.com</span>
+            <span>
+              <span class="email-cta-label">Email me</span>
+              <span class="email-cta-addr">tiwarisaish381@gmail.com</span>
+            </span>
+            <svg class="email-cta-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
           <div class="contact-secondary-row">
             <button type="button" class="copy-chip" data-copy="tiwarisaish381@gmail.com" aria-label="Copy email address">Copy email</button>

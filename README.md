@@ -2,8 +2,9 @@
 
 Personal portfolio website for Saish Tiwari (Software Engineer · Product & Full-Lifecycle Delivery).
 
-- **Live site:** https://saishtiwari.github.io/
-- **Stack:** Semantic HTML5, modern CSS (12-column editorial grid, light/dark themes, self-hosted `Space Grotesk` & `Inter`), zero-dependency vanilla JS, GitHub Actions CI/CD.
+- **Live site:** https://saish-tiwari-portfolio.vercel.app/
+- **Repository:** https://github.com/SaishTiwari/saish-tiwari-portfolio
+- **Stack:** Semantic HTML5, modern CSS (12-column editorial grid, light/dark themes, self-hosted `Space Grotesk` & `Inter`), zero-dependency vanilla JS, Vercel hosting + GitHub Actions CI.
 
 ## Local preview
 
@@ -15,12 +16,13 @@ Open `http://localhost:4173/`.
 
 ## CI/CD Pipeline
 
-Every pull request and push to `main` triggers `.github/workflows/deploy.yml`:
-1. **Validate (`validate`)**: Verifies all required files, every local asset reference in `index.html`, `styles.css`, and `script.js`, and runs `node --check script.js`.
-2. **Deploy (`deploy`)**: Publishes the verified static bundle to GitHub Pages automatically on pushes to `main` (and supports manual triggers via `workflow_dispatch`).
+1. **Automatic Vercel Deployments (Git Integration):**
+   - Every push to `main` automatically builds and deploys to production at `https://saish-tiwari-portfolio.vercel.app/`.
+   - Every pull request automatically generates an isolated preview URL.
+2. **GitHub Actions Validation (`.github/workflows/deploy.yml`):**
+   - Runs automatically on every push and PR to `main` to validate JavaScript syntax (`node --check script.js`) and verify all local HTML/CSS/JS asset references, `assets/saish-tiwari-resume.pdf`, and `assets/social-preview.jpg`.
 
 ## Adding a Custom Domain (Optional)
 
-1. Point your domain's DNS (e.g., `saishtiwari.dev`) to GitHub Pages (`A` records or `CNAME` to `saishtiwari.github.io`).
-2. Set the custom domain in **Repository Settings → Pages** and enable **Enforce HTTPS**.
-3. Update `og:url`, `og:image`, and `twitter:image` in `index.html` to match your custom domain.
+1. In Vercel Project Settings → Domains, add your custom domain (e.g., `saishtiwari.dev`).
+2. Update `og:url`, `og:image`, and `twitter:image` in `index.html` and push to `main` — Vercel will redeploy automatically.

@@ -1,0 +1,103 @@
+name: Validate & Deploy Portfolio to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    name: Validate HTML, scripts & assets
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify required files and local asset references
+        run: |
+          python3 - <<'PY'
+          import os, re, sys
+
+          required = [
+              "index.html",
+              "styles.css",
+              "script.js",
+              "assets/saish-tiwari-resume.pdf",
+              "assets/social-preview.jpg",
+              "assets/favicon.png",
+          ]
+          missing = [p for p in required if not os.path.isfile(p)]
+
+          with open("index.html", encoding="utf-8") as f:
+              html = f.read()
+
+          # Check every local src/href reference inside index.html
+          for ref in re.findall(r'(?:src|href)="([^"]+)"', html):
+              if ref.startswith(("http://", "https://", "mailto:", "#")):
+                  continue
+              if not os.path.exists(ref):
+                  missing.append(f"index.html -> {ref}")
+
+          # Check every gallery image referenced in script.js
+          with open("script.js", encoding="utf-8") as f:
+              js = f.read()
+          for img in re.findall(r'image:\s*"([^"]+)"', js):
+              path = os.path.join("assets", img)
+              if not os.path.isfile(path):
+                  missing.append(f"script.js -> {path}")
+
+          # Check every font referenced in styles.css
+          with open("styles.css", encoding="utf-8") as f:
+              css = f.read()
+          for font in re.findall(r'url\("([^"]+)"\)', css):
+              if not os.path.isfile(font):
+                  missing.append(f"styles.css -> {font}")
+
+          if missing:
+              print("Validation failed. Missing files:")
+              for item in missing:
+                  print(" -", item)
+              sys.exit(1)
+
+          print("All required files, HTML/CSS/JS asset references, resume PDF, and social preview verified.")
+          PY
+
+      - name: Check JavaScript syntax
+        run: node --check script.js
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: validate
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload site artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

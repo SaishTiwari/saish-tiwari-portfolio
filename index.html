@@ -87,7 +87,7 @@
             <div class="stage-tabs" role="tablist" aria-label="Preview shipped work across the stack">
               <button class="stage-tab is-active" type="button" role="tab" id="tab-apps" aria-selected="true" aria-controls="panel-apps" data-caption="Official public app-guide &amp; App Store imagery for CoreDreams client apps; screens may reflect later releases.">Client Apps</button>
               <button class="stage-tab" type="button" role="tab" id="tab-systems" aria-selected="false" aria-controls="panel-systems" data-caption="Phoenix checkout recovery verified in simulated payment-service outages, not a production benchmark.">Systems &amp; CI</button>
-              <button class="stage-tab" type="button" role="tab" id="tab-fullstack" aria-selected="false" aria-controls="panel-fullstack" data-caption="AI-assisted visual reconstruction of Bojh prototype screens; original screenshots are in the app gallery.">Full-Stack &amp; AI</button>
+              <button class="stage-tab" type="button" role="tab" id="tab-fullstack" aria-selected="false" aria-controls="panel-fullstack" data-caption="Bojh live Kathmandu map tracking, bilingual Nepali notifications, and structured booking parser.">Full-Stack &amp; AI</button>
             </div>
           </div>
 
@@ -100,7 +100,7 @@
                     <img id="hero-phone-back-img" src="assets/csd-vehicles.jpg" alt="" width="375" height="812" decoding="async">
                   </div>
                 </div>
-                <button type="button" class="phone-frame phone-front" id="hero-phone-trigger" data-slide="10" aria-label="Enlarge Connect Smart Drive chauffeur app screens">
+                <button type="button" class="phone-frame phone-front" id="hero-phone-trigger" data-slide="3" aria-label="Enlarge Connect Smart Drive chauffeur app screens">
                   <div class="phone-bezel">
                     <img id="hero-phone-front-img" src="assets/csd-profile.jpg" alt="Connect Smart Drive chauffeur app showing driver profile, earnings, and vehicle management" width="375" height="812" fetchpriority="high" decoding="async">
                   </div>
@@ -118,7 +118,7 @@
                   <strong id="hero-app-title">Connect Smart Drive</strong>
                   <span id="hero-app-sub">Chauffeur operations · Australia, France &amp; UK</span>
                 </div>
-                <button type="button" class="stage-link" id="hero-inspect-btn" data-slide="10">Inspect screens</button>
+                <button type="button" class="stage-link" id="hero-inspect-btn" data-slide="3">Inspect screens</button>
               </div>
             </div>
 
@@ -150,8 +150,8 @@
 
             <!-- Panel 3: Bojh full-stack + AI snapshot -->
             <div class="stage-panel" id="panel-fullstack" role="tabpanel" aria-labelledby="tab-fullstack" hidden>
-              <button type="button" class="hero-bojh-preview" data-slide="9" aria-label="Enlarge Bojh logistics prototype preview">
-                <img src="assets/bojh-preview.webp" alt="Bojh vehicle selection, route fare estimate, and driver matching screens" width="1200" height="800" loading="lazy" decoding="async">
+              <button type="button" class="hero-bojh-preview" data-slide="0" aria-label="Enlarge Bojh live tracking and AI request screens">
+                <img src="assets/bojh-live-ai.jpg" alt="Bojh live Kathmandu map tracking with Nepali driver notification and Romanized Nepali booking parser" width="1400" height="933" loading="lazy" decoding="async">
               </button>
               <div class="stage-meta">
                 <div>
@@ -220,7 +220,7 @@
 
         <div class="client-grid">
           <article class="client-card">
-            <button class="client-media client-media-wide" type="button" data-slide="10" aria-label="Enlarge Connect Smart Drive official chauffeur screens">
+            <button class="client-media client-media-wide" type="button" data-slide="3" aria-label="Enlarge Connect Smart Drive official chauffeur screens">
               <img src="assets/csd-product.webp" alt="Connect Smart Drive public app guide showing driver profile, vehicle list, and document upload" width="1525" height="1064" loading="lazy" decoding="async">
             </button>
             <div class="client-body">
@@ -235,10 +235,10 @@
 
           <article class="client-card">
             <div class="client-media client-media-pair">
-              <button type="button" class="screen-shot" data-slide="11" aria-label="Enlarge SLYYK vehicle selection screen">
+              <button type="button" class="screen-shot" data-slide="4" aria-label="Enlarge SLYYK vehicle selection screen">
                 <img src="assets/slyyk-vehicle.webp" alt="SLYYK App Store vehicle choice preview" width="230" height="499" loading="lazy" decoding="async">
               </button>
-              <button type="button" class="screen-shot" data-slide="12" aria-label="Enlarge SLYYK fare preference screen">
+              <button type="button" class="screen-shot" data-slide="5" aria-label="Enlarge SLYYK fare preference screen">
                 <img src="assets/slyyk-fare.webp" alt="SLYYK App Store fare preference preview" width="230" height="499" loading="lazy" decoding="async">
               </button>
             </div>
@@ -254,10 +254,10 @@
 
           <article class="client-card">
             <div class="client-media client-media-pair">
-              <button type="button" class="screen-shot" data-slide="13" aria-label="Enlarge Amheer vehicle selection screen">
+              <button type="button" class="screen-shot" data-slide="6" aria-label="Enlarge Amheer vehicle selection screen">
                 <img src="assets/amheer-vehicle.webp" alt="Amheer App Store luxury vehicle selection preview" width="230" height="498" loading="lazy" decoding="async">
               </button>
-              <button type="button" class="screen-shot" data-slide="14" aria-label="Enlarge Amheer booking map screen">
+              <button type="button" class="screen-shot" data-slide="7" aria-label="Enlarge Amheer booking map screen">
                 <img src="assets/amheer-map.webp" alt="Amheer App Store booking map and flight info preview" width="230" height="498" loading="lazy" decoding="async">
               </button>
             </div>
@@ -298,32 +298,33 @@
         <article class="project-card project-featured" id="bojh" data-lenses="fullstack product systems" data-reveal>
           <div class="project-main">
             <figure class="project-visual-col bojh-visual-col">
-              <button class="visual-frame" type="button" data-slide="9" aria-label="Enlarge high-resolution reconstruction of Bojh's prototype screens">
-                <img src="assets/bojh-preview.webp" alt="Reconstruction of Bojh vehicle selection, fare estimation, and driver matching screens" width="1200" height="800" loading="lazy" decoding="async">
+              <button class="visual-frame" id="bojh-preview-trigger" type="button" data-slide="0" aria-label="Enlarge Bojh mobile product screens">
+                <img id="bojh-preview-img" src="assets/bojh-live-ai.jpg" alt="Bojh Kathmandu live map tracking with bilingual Nepali notification and smart delivery request parser" width="1400" height="933" loading="lazy" decoding="async">
               </button>
-              <figcaption>
-                AI-assisted recreation of prototype screens ·
-                <button type="button" class="inline-text-btn" data-slide="0">View original screenshots</button>
-              </figcaption>
+              <div class="bojh-view-switcher" role="group" aria-label="Switch Bojh product screen set">
+                <button type="button" class="app-chip is-active" data-bojh-view="live" aria-pressed="true">Map &amp; AI Parsing</button>
+                <button type="button" class="app-chip" data-bojh-view="booking" aria-pressed="false">Booking &amp; Fare Flow</button>
+              </div>
+              <figcaption id="bojh-preview-caption">Live Kathmandu map tracking, Nepali status notifications &amp; Romanized Nepali booking parser.</figcaption>
             </figure>
 
             <div class="project-copy-col">
               <p class="project-meta">2025 · Working Android prototype · Backend lead (3-person team)</p>
               <h3>Bojh</h3>
-              <p class="project-tagline">On-demand local logistics for Kathmandu's small businesses</p>
+              <p class="project-tagline">On-demand commercial freight logistics for Kathmandu's small businesses</p>
 
               <dl class="story-list">
                 <div>
-                  <dt>Problem</dt>
-                  <dd>Shopkeepers had to call around for trucks, negotiate fares manually, and explain pickup locations using informal landmarks.</dd>
+                  <dt>Market gap</dt>
+                  <dd>Ride-hailing apps in Nepal (Pathao, inDrive, Yango) rely on motorbikes and taxis — too small for commercial cartons or inventory, while pickup vans and mini-trucks aren't available on demand.</dd>
                 </div>
                 <div>
                   <dt>My role</dt>
-                  <dd>Interviewed 50+ small-business owners and led backend engineering in a three-person team — owning booking APIs, fare estimation, Firebase Auth, MongoDB, Socket.IO real-time events, and OpenAI integration.</dd>
+                  <dd>Interviewed 50+ Kathmandu small-business owners and led backend engineering in a three-person team — owning booking APIs, fare estimation, Firebase Auth, MongoDB, Socket.IO real-time events, and OpenAI integration.</dd>
                 </div>
                 <div>
                   <dt>Result</dt>
-                  <dd>Two-sided customer/driver prototype with map-pin pickup, live GPS tracking and chat, plus GPT-4o-mini for Nepali/Romanized Nepali localization and structured JSON parsing.</dd>
+                  <dd>Two-sided customer/driver prototype with map-pin landmark pickup, upfront NPR fares across 2T–8T vehicles, live GPS tracking &amp; chat, and GPT-4o-mini for Nepali/Romanized Nepali localization and structured JSON parsing.</dd>
                 </div>
               </dl>
 
@@ -339,8 +340,7 @@
               </ul>
 
               <div class="card-actions">
-                <button class="btn btn-secondary btn-sm" type="button" data-slide="0">App gallery (8 screens)</button>
-                <button class="text-link-btn" type="button" data-slide="7">Survey evidence</button>
+                <button class="btn btn-secondary btn-sm" type="button" data-slide="0">Inspect UI screens</button>
               </div>
             </div>
           </div>
@@ -348,53 +348,148 @@
           <details class="case-study">
             <summary>
               <span>Read case study</span>
-              <span class="summary-hint">User research, product tradeoffs &amp; AI pipeline</span>
+              <span class="summary-hint">Nepal market gap (Pathao, inDrive, Yango), discovery &amp; AI pipeline</span>
               <span class="chevron" aria-hidden="true"></span>
             </summary>
             <div class="case-body">
-              <div class="case-intro-grid">
-                <div>
-                  <h4>Research before writing code</h4>
-                  <p>I spoke directly with Kathmandu small-business owners, ran a separate structured online survey with our team, and observed both customers and drivers walking through the prototype before iterating.</p>
+              <!-- Market Gap Analysis -->
+              <div class="market-gap-grid">
+                <div class="market-gap-copy">
+                  <p class="case-eyebrow">Nepal market gap</p>
+                  <h4>Why Pathao, inDrive, and Yango don't solve commercial delivery</h4>
+                  <p>Nepal's on-demand mobility apps transformed passenger travel using motorbikes and compact taxis — but small businesses moving cartons, hardware, or wholesale stock are left out. Bikes and taxis lack payload space, while larger pickup vans and mini-trucks operate offline through phone calls, roadside stands, and manual fare negotiation.</p>
+                  <div class="stat-strip stat-strip-compact">
+                    <div class="stat-box"><strong>50+</strong><span>Kathmandu SMB owners interviewed</span></div>
+                    <div class="stat-box"><strong>2T – 8T</strong><span>On-demand freight tiers built</span></div>
+                    <div class="stat-box"><strong>EN + नेपाली</strong><span>Bilingual &amp; Romanized AI support</span></div>
+                  </div>
                 </div>
-                <div class="stat-strip">
-                  <div class="stat-box"><strong>50+</strong><span>Owners interviewed</span></div>
-                  <div class="stat-box"><strong>9 of 11</strong><span>Wanted Nepali &amp; English</span></div>
-                  <div class="stat-box"><strong>6 of 12</strong><span>Cited safety &amp; trust</span></div>
+
+                <!-- Clean Editorial 2x2 Market Positioning SVG Chart -->
+                <div class="chart-card" aria-label="Nepal delivery market positioning chart comparing Pathao, inDrive, Yango, traditional trucks, and Bojh">
+                  <div class="chart-head">
+                    <strong>Kathmandu Delivery Market Map</strong>
+                    <span>Payload capacity vs. on-demand availability</span>
+                  </div>
+                  <svg class="positioning-svg" viewBox="0 0 460 280" role="img" aria-label="Quadrant chart showing Pathao, inDrive, and Yango in small on-demand mobility; traditional trucks in high-capacity offline; and Bojh filling the high-capacity on-demand gap">
+                    <!-- Quadrant background -->
+                    <rect x="46" y="18" width="194" height="106" rx="6" fill="var(--bg)" stroke="var(--line)" stroke-width="1"/>
+                    <rect x="244" y="18" width="200" height="106" rx="6" fill="var(--surface-tint)" stroke="var(--accent)" stroke-width="1.5"/>
+                    <rect x="46" y="128" width="194" height="106" rx="6" fill="var(--bg)" stroke="var(--line)" stroke-width="1"/>
+                    <rect x="244" y="128" width="200" height="106" rx="6" fill="var(--surface-subtle)" stroke="var(--line)" stroke-width="1"/>
+
+                    <!-- Axis labels -->
+                    <text x="16" y="76" transform="rotate(-90 16 76)" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--muted)">COMMERCIAL FREIGHT</text>
+                    <text x="16" y="184" transform="rotate(-90 16 184)" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--muted)">BIKES &amp; TAXIS</text>
+                    <text x="143" y="256" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--muted)">OFFLINE · PHONE &amp; HAGGLING</text>
+                    <text x="344" y="256" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--muted)">ON-DEMAND · DIGITAL DISPATCH</text>
+
+                    <!-- Target Opportunity label -->
+                    <text x="344" y="38" text-anchor="middle" font-size="10" font-weight="700" fill="var(--accent-text)" letter-spacing="0.6">UNSERVED MARKET GAP</text>
+
+                    <!-- Traditional trucks dot -->
+                    <circle cx="136" cy="70" r="8" fill="var(--muted)" opacity="0.75"/>
+                    <text x="136" y="94" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">Roadside Trucks</text>
+                    <text x="136" y="109" text-anchor="middle" font-size="10" fill="var(--muted)">No live tracking · negotiated</text>
+
+                    <!-- Pathao / inDrive / Yango cluster -->
+                    <circle cx="310" cy="176" r="7" fill="var(--teal)"/>
+                    <circle cx="348" cy="186" r="7" fill="var(--teal)"/>
+                    <circle cx="384" cy="173" r="7" fill="var(--teal)"/>
+                    <text x="346" y="210" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">Pathao · inDrive · Yango</text>
+                    <text x="346" y="224" text-anchor="middle" font-size="10" fill="var(--muted)">Too small for bulk loads</text>
+
+                    <!-- Bojh highlight dot -->
+                    <circle cx="344" cy="72" r="14" fill="var(--ink)" opacity="0.12"/>
+                    <circle cx="344" cy="72" r="8.5" fill="var(--ink)"/>
+                    <text x="344" y="99" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">Bojh</text>
+                    <text x="344" y="114" text-anchor="middle" font-size="10" font-weight="700" fill="var(--accent-text)">2T–8T · Upfront NPR · Map &amp; Nepali</text>
+                  </svg>
                 </div>
               </div>
 
+              <!-- Structured Comparison Table -->
               <div class="case-block">
-                <h4>What we heard. What we built.</h4>
+                <h4>How existing options compare for small-business deliveries</h4>
+                <div class="table-scroll">
+                  <table class="comparison-table">
+                    <thead>
+                      <tr>
+                        <th scope="col">Capability</th>
+                        <th scope="col">Pathao / inDrive / Yango</th>
+                        <th scope="col">Roadside Freight Drivers</th>
+                        <th scope="col" class="col-highlight">Bojh</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th scope="row">Vehicle capacity</th>
+                        <td>Motorbikes &amp; taxis only</td>
+                        <td>Vans &amp; trucks</td>
+                        <td class="col-highlight">Pickup Van (2T), Mini Truck (4T), Truck (8T)</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">On-demand dispatch</th>
+                        <td>Yes (passenger rides)</td>
+                        <td>No — manual phone calls</td>
+                        <td class="col-highlight">Yes — real-time driver matching</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Pricing model</th>
+                        <td>Upfront for rides</td>
+                        <td>Negotiated per trip</td>
+                        <td class="col-highlight">Distance-based upfront NPR estimate</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Landmark addressing</th>
+                        <td>Street-address focused</td>
+                        <td>Verbal phone explanations</td>
+                        <td class="col-highlight">Map-pin pickup &amp; saved shop landmarks</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Nepali / Romanized UX</th>
+                        <td>English-first interface</td>
+                        <td>Phone call only</td>
+                        <td class="col-highlight">GPT-4o-mini localization &amp; JSON parsing</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Research to Product -->
+              <div class="case-block">
+                <h4>What 50+ shopkeeper interviews revealed — and what we built</h4>
                 <div class="insight-grid">
                   <div class="insight-card">
-                    <span class="insight-pain">Hard to find a vehicle</span>
-                    <h5>Vehicle tiers + upfront fare</h5>
-                    <p>Added vehicle categories with distance-based fare estimation powered by Google Maps.</p>
+                    <span class="insight-pain">Barrier 01 · Vehicle access &amp; fare friction</span>
+                    <h5>Vehicle tiers + upfront NPR fare</h5>
+                    <p>Shopkeepers wasted time calling brokers for larger vehicles. We built clear 2T, 4T, and 8T categories with distance-based fare estimates via Google Maps.</p>
                   </div>
                   <div class="insight-card">
-                    <span class="insight-pain">Addresses weren't formal</span>
+                    <span class="insight-pain">Barrier 02 · Informal Kathmandu addresses</span>
                     <h5>Landmark &amp; map-pin pickup</h5>
-                    <p>Built saved locations and map-pin selection for landmark-based pickup and drop-off.</p>
+                    <p>Because many shops lack formal street numbers, we added interactive map-pin selection and saved shop locations for pickup and drop-off.</p>
                   </div>
                   <div class="insight-card">
-                    <span class="insight-pain">No visibility mid-trip</span>
-                    <h5>Real-time status &amp; chat</h5>
-                    <p>Delivered live driver GPS tracking, booking status transitions, and in-app chat via Socket.IO.</p>
+                    <span class="insight-pain">Barrier 03 · Language &amp; trip visibility</span>
+                    <h5>Bilingual AI + live Socket.IO tracking</h5>
+                    <p>Integrated GPT-4o-mini for Nepali/Romanized Nepali requests and Socket.IO for live driver GPS tracking, status notifications, and in-app chat.</p>
                   </div>
                 </div>
               </div>
 
+              <!-- Crisp Product Flow & AI Pipeline -->
               <div class="case-block ai-showcase">
                 <div class="ai-copy">
                   <h4>Language shouldn't block a delivery</h4>
-                  <p>Shopkeepers routinely message in Nepali or Romanized Nepali. I integrated GPT-4o-mini over REST to localize status notifications and parse informal landmark delivery requests into structured JSON fields for the backend.</p>
+                  <p>Shopkeepers routinely message in Nepali or Romanized Nepali. I integrated GPT-4o-mini over REST to localize live status updates and parse informal landmark delivery messages into structured JSON fields for the backend.</p>
+                  <p class="subtle-note">After field walk-throughs with shopkeepers and drivers, we refined UI clarity, improved Socket.IO event broadcasting, and filtered noisy GPS updates — I owned the backend changes alongside our Flutter developer.</p>
                 </div>
-                <div class="ai-panel" aria-label="Illustrative examples of Bojh language features">
-                  <p class="panel-note">Illustrative examples · not app screenshots</p>
+                <div class="ai-panel" aria-label="Examples of Bojh language localization and JSON parsing">
                   <div class="ai-example-grid">
                     <div class="ai-card">
-                      <h5>Localized status update</h5>
+                      <h5>Localized live notification</h5>
                       <div class="msg-row"><span>English</span><p>Your driver is on the way.</p></div>
                       <div class="msg-row is-accent"><span>नेपाली</span><p lang="ne">तपाईंको चालक बाटोमा हुनुहुन्छ।</p></div>
                     </div>
@@ -404,24 +499,6 @@
                       <div class="code-row"><span>Structured JSON</span><code>{ "drop_off": "Thimi Chowk", "items": "3 cartons" }</code></div>
                     </div>
                   </div>
-                </div>
-              </div>
-
-              <div class="case-block survey-layout">
-                <div class="survey-cards">
-                  <button type="button" class="survey-card" data-slide="7" aria-label="Enlarge original survey chart on language preference">
-                    <img src="assets/bojh-survey-language.jpg" alt="Google Forms chart showing 9 of 11 respondents preferred both English and Nepali" width="927" height="367" loading="lazy" decoding="async">
-                    <span><strong>9 of 11</strong> preferred English and Nepali</span>
-                  </button>
-                  <button type="button" class="survey-card" data-slide="8" aria-label="Enlarge original survey chart on safety and trust">
-                    <img src="assets/bojh-survey-trust.jpg" alt="Google Forms chart showing 6 of 12 respondents chose safety and trust as their biggest concern" width="926" height="365" loading="lazy" decoding="async">
-                    <span><strong>6 of 12</strong> cited safety and trust</span>
-                  </button>
-                </div>
-                <div class="survey-notes">
-                  <h4>Testing &amp; iteration</h4>
-                  <p>Customers and drivers tested the end-to-end booking and ride flow. Based on observed friction, we refined UI clarity, improved event broadcasting, and filtered noisy GPS updates. I owned the backend updates in coordination with our Flutter developer.</p>
-                  <p class="subtle-note">Original survey charts from our project report. The online survey (n = 11–12) was conducted separately from the 50+ in-person owner interviews.</p>
                 </div>
               </div>
             </div>
@@ -544,19 +621,12 @@
         <!-- COMPACT PROJECT 3: BANANA QUIZ -->
         <article class="project-card project-compact" id="banana-quiz" data-lenses="fullstack devops" data-reveal>
           <div class="compact-grid">
-            <div class="banana-visual" aria-label="Banana Quiz four game modes">
-              <div class="banana-visual-head">
-                <strong>Banana Quiz</strong>
-                <span>4 play modes</span>
-              </div>
-              <div class="banana-modes">
-                <div><strong>Classic</strong><small>Timed rounds</small></div>
-                <div><strong>Journey</strong><small>Level progression</small></div>
-                <div><strong>Daily Banana</strong><small>5-question daily</small></div>
-                <div><strong>Battle</strong><small>Play with a friend</small></div>
-              </div>
-              <div class="banana-deploy-pill">Docker · Render · Neon PostgreSQL · GitHub Actions</div>
-            </div>
+            <figure class="banana-visual-figure">
+              <button class="visual-frame" type="button" data-slide="2" aria-label="Enlarge Banana Quiz web application interface">
+                <img src="assets/banana-quiz-preview.jpg" alt="Banana Quiz web application showing Classic, Journey, Daily Banana, and Battle modes alongside an active puzzle round" width="1400" height="933" loading="lazy" decoding="async">
+              </button>
+              <figcaption>4 play modes (Classic, Journey, Daily Banana, Battle) · Docker, Render &amp; Neon PostgreSQL</figcaption>
+            </figure>
 
             <div class="project-copy-col">
               <p class="project-meta">2026 · Full-stack enterprise software project</p>
@@ -791,7 +861,7 @@
       <button type="button" class="gallery-nav prev" aria-label="Previous image">
         <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg>
       </button>
-      <img id="gallery-image" src="assets/bojh-home.jpg" alt="Bojh map screen">
+      <img id="gallery-image" src="assets/bojh-live-ai.jpg" alt="Bojh live tracking and AI booking screens">
       <button type="button" class="gallery-nav next" aria-label="Next image">
         <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg>
       </button>

@@ -2948,7 +2948,8 @@ button, a, summary {
     gap: 32px;
     padding: 28px 32px;
   }
-  .banana-visual-figure {
+  .banana-visual-figure,
+  .banana-visual {
     grid-column: 1 / span 5;
   }
   .project-compact .project-copy-col {

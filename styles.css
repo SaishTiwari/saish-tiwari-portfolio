@@ -780,30 +780,32 @@ button, a, summary {
   color: var(--muted);
 }
 
-/* ---------------- MY CAREER IN A NUTSHELL (MINIMAL PORTRAIT CAROUSEL) ---------------- */
-.nutshell-carousel-section {
-  padding-block: 44px 12px;
+/* ---------------- MY CAREER IN A NUTSHELL (HERO RIGHT PORTRAIT CAROUSEL) ---------------- */
+.hero-carousel-col {
   display: flex;
   flex-direction: column;
   align-items: center;
 }
 
-.nutshell-heading {
-  font-size: clamp(1.35rem, 2.8vw, 1.75rem);
-  letter-spacing: -0.025em;
+.nutshell-label {
+  font-family: var(--heading);
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: -0.01em;
+  margin-bottom: 12px;
   text-align: center;
-  margin-bottom: 24px;
 }
 
 .nc-wrap {
   position: relative;
-  width: min(100%, 480px);
+  width: min(100%, 448px);
   margin-inline: auto;
 }
 
 .nc-viewport {
   overflow: hidden;
-  border-radius: 16px;
+  border-radius: 18px;
   border: 1px solid var(--line);
   background: var(--surface);
   box-shadow: var(--shadow-sm);
@@ -821,28 +823,14 @@ button, a, summary {
   flex: 0 0 100%;
   min-width: 100%;
   aspect-ratio: 4 / 5;
-  min-height: 440px;
-  padding: 36px 32px 34px;
+  min-height: 430px;
+  padding: 36px 42px 34px;
   position: relative;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 20px;
+  gap: 18px;
   background: var(--surface);
-}
-
-.nc-slide-dark {
-  background: var(--navy);
-  color: #F2EFE7;
-}
-.nc-slide-dark h3 {
-  color: #F2EFE7;
-}
-.nc-slide-dark p {
-  color: #C8D9E6;
-}
-.nc-slide-dark .nc-count {
-  color: #98B4C7;
 }
 
 .nc-author {
@@ -874,21 +862,21 @@ button, a, summary {
 
 .nc-body {
   display: grid;
-  gap: 14px;
+  gap: 13px;
 }
 .nc-body-centered {
   margin-block: auto;
 }
 
 .nc-slide h3 {
-  font-size: clamp(1.55rem, 4.4vw, 2rem);
-  line-height: 1.12;
+  font-size: clamp(1.45rem, 3.6vw, 1.85rem);
+  line-height: 1.13;
   letter-spacing: -0.03em;
   text-wrap: balance;
 }
 .nc-slide p {
-  font-size: clamp(1rem, 2.2vw, 1.08rem);
-  line-height: 1.55;
+  font-size: 0.98rem;
+  line-height: 1.56;
   color: var(--body);
 }
 .nc-sub {
@@ -898,7 +886,7 @@ button, a, summary {
 .nc-apps-row {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
+  gap: 9px;
   align-items: end;
   margin-block: auto 8px;
 }
@@ -934,34 +922,34 @@ button, a, summary {
   font-family: var(--mono-font);
   font-size: 0.8125rem;
   font-weight: 700;
-  color: #F2EFE7;
-  border: 1px solid #304764;
-  background: #16253A;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  background: var(--surface-subtle);
   padding: 6px 12px;
   border-radius: 8px;
 }
 .nc-flow i {
   font-style: normal;
-  color: #98B4C7;
+  color: var(--muted);
 }
 .nc-meta-line {
   font-family: var(--mono-font);
   font-size: 0.8125rem !important;
-  color: #98B4C7 !important;
-  padding-top: 4px;
+  color: var(--muted) !important;
+  padding-top: 2px;
 }
 
 .nc-facts {
   list-style: none;
   padding: 0;
   display: grid;
-  gap: 12px;
-  margin-top: 4px;
+  gap: 11px;
+  margin-top: 2px;
 }
 .nc-facts li {
-  font-size: 0.96rem;
+  font-size: 0.9375rem;
   line-height: 1.45;
-  padding-bottom: 12px;
+  padding-bottom: 11px;
   border-bottom: 1px solid var(--line);
 }
 .nc-facts li:last-child {
@@ -981,30 +969,30 @@ button, a, summary {
 .nc-links {
   display: flex;
   gap: 18px;
-  padding-top: 4px;
+  padding-top: 2px;
 }
 .nc-links a {
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   font-weight: 700;
 }
 
 .nc-count {
   position: absolute;
   right: 22px;
-  bottom: 18px;
+  bottom: 16px;
   font-family: var(--mono-font);
   font-size: 0.78rem;
   color: var(--muted);
 }
 
-/* Subtle Floating Side Arrows */
+/* Subtle Floating Side Arrows (tucked cleanly inside card margins) */
 .nc-arrow {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
   z-index: 3;
-  width: 34px;
-  height: 34px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
   border: 1px solid var(--line);
   background: color-mix(in srgb, var(--surface) 92%, transparent);
@@ -1023,19 +1011,11 @@ button, a, summary {
   pointer-events: none;
 }
 .nc-arrow svg {
-  width: 16px;
-  height: 16px;
+  width: 15px;
+  height: 15px;
 }
 .nc-prev { left: 10px; }
 .nc-next { right: 10px; }
-
-@media (min-width: 600px) {
-  .nc-slide {
-    padding: 44px 42px 40px;
-  }
-  .nc-prev { left: -48px; }
-  .nc-next { right: -48px; }
-}
 
 /* Quiet Pagination Dots */
 .nc-dots {
@@ -1043,7 +1023,7 @@ button, a, summary {
   justify-content: center;
   align-items: center;
   gap: 7px;
-  margin-top: 16px;
+  margin-top: 14px;
 }
 .nc-dots button {
   width: 7px;

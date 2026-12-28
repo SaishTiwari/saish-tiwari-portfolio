@@ -81,162 +81,127 @@
         </div>
       </div>
 
-      <figure class="hero-visual">
-        <div class="hero-stage">
-          <div class="stage-panels">
-            <div class="phone-showcase">
-              <div class="phone-frame phone-back" aria-hidden="true">
-                <div class="phone-bezel">
-                  <img id="hero-phone-back-img" src="assets/csd-vehicles.jpg" alt="" width="375" height="812" decoding="async">
-                </div>
-              </div>
-              <button type="button" class="phone-frame phone-front" id="hero-phone-trigger" data-slide="3" aria-label="Enlarge Connect Smart Drive screens">
-                <div class="phone-bezel">
-                  <img id="hero-phone-front-img" src="assets/csd-profile.jpg" alt="Connect Smart Drive chauffeur app showing driver profile, earnings, and vehicle management" width="375" height="812" fetchpriority="high" decoding="async">
-                </div>
-              </button>
-            </div>
+      <div class="hero-visual hero-carousel-col" aria-labelledby="nutshell-heading">
+        <p class="nutshell-label" id="nutshell-heading">My career in a nutshell.</p>
 
-            <div class="app-switcher-row" role="group" aria-label="Switch previewed client app">
-              <button type="button" class="app-chip is-active" data-app="csd" aria-pressed="true">Connect Smart Drive</button>
-              <button type="button" class="app-chip" data-app="slyyk" aria-pressed="false">SLYYK</button>
-              <button type="button" class="app-chip" data-app="amheer" aria-pressed="false">Amheer</button>
-            </div>
+        <div class="nc-wrap">
+          <button type="button" class="nc-arrow nc-prev" id="nc-prev" aria-label="Previous slide">
+            <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg>
+          </button>
 
-            <div class="stage-meta">
-              <div>
-                <strong id="hero-app-title">Connect Smart Drive</strong>
-                <span id="hero-app-sub">CoreDreams client app · Australia, France &amp; UK</span>
-              </div>
-              <span class="zoom-cue">Click image to enlarge</span>
+          <div class="nc-viewport" id="nc-viewport" tabindex="0" aria-roledescription="carousel" aria-label="My career in a nutshell slides">
+            <div class="nc-track" id="nc-track">
+
+              <!-- SLIDE 1: HEY, I'M SAISH -->
+              <article class="nc-slide" aria-label="Slide 1 of 6">
+                <div class="nc-author">
+                  <img class="nc-avatar-img" src="assets/saish-avatar.jpg" alt="Saish Tiwari" width="48" height="48" fetchpriority="high" decoding="async">
+                  <div>
+                    <strong>Saish Tiwari</strong>
+                    <span>Software Engineer</span>
+                  </div>
+                </div>
+                <div class="nc-body nc-body-centered">
+                  <h3>Hey, I'm Saish.</h3>
+                  <p>I talk with users, untangle messy workflows, and turn them into tested, shipped software.</p>
+                  <p class="nc-sub">Mobile, backend, cloud, and AI — built end to end.</p>
+                </div>
+                <span class="nc-count">1/6</span>
+              </article>
+
+              <!-- SLIDE 2: COREDREAMS -->
+              <article class="nc-slide" aria-label="Slide 2 of 6">
+                <div class="nc-body">
+                  <h3>From conversations to production.</h3>
+                  <p>2+ years at CoreDreams shipping Connect Smart Drive, SLYYK, and Amheer for clients across Australia, France, and the UK.</p>
+                </div>
+                <div class="nc-apps-row">
+                  <img src="assets/csd-profile.jpg" alt="Connect Smart Drive app screen" width="160" height="346" loading="lazy" decoding="async">
+                  <img src="assets/slyyk-vehicle.webp" alt="SLYYK app screen" width="160" height="346" loading="lazy" decoding="async">
+                  <img src="assets/amheer-map.webp" alt="Amheer app screen" width="160" height="346" loading="lazy" decoding="async">
+                </div>
+                <span class="nc-count">2/6</span>
+              </article>
+
+              <!-- SLIDE 3: BOJH -->
+              <article class="nc-slide" aria-label="Slide 3 of 6">
+                <div class="nc-body">
+                  <h3>50+ conversations. One problem worth solving.</h3>
+                  <p>Kathmandu shops had no on-demand app for trucks. I built Bojh's Node.js, Socket.IO &amp; MongoDB backend with Romanized Nepali AI booking.</p>
+                </div>
+                <div class="nc-photo-frame">
+                  <img src="assets/bojh-live-ai.jpg" alt="Bojh logistics app with live map tracking and Nepali booking parser" width="1400" height="933" loading="lazy" decoding="async">
+                </div>
+                <span class="nc-count">3/6</span>
+              </article>
+
+              <!-- SLIDE 4: PHOENIX -->
+              <article class="nc-slide" aria-label="Slide 4 of 6">
+                <div class="nc-body nc-body-centered">
+                  <h3>Things break. I build systems that recover.</h3>
+                  <p>Phoenix is a Java 21 library that detects outages, avoids blind restarts, and automatically reroutes traffic.</p>
+                  <div class="nc-flow" aria-label="Phoenix recovery stages">
+                    <span>Detect</span><i>→</i><span>Classify</span><i>→</i><span>Recover</span>
+                  </div>
+                  <p class="nc-meta-line">Published on Maven Central · 1,057 passing JUnit tests</p>
+                </div>
+                <span class="nc-count">4/6</span>
+              </article>
+
+              <!-- SLIDE 5: BEYOND ENGINEERING -->
+              <article class="nc-slide" aria-label="Slide 5 of 6">
+                <div class="nc-body nc-body-centered">
+                  <h3>Beyond engineering.</h3>
+                  <ul class="nc-facts">
+                    <li><strong>AWS Certified</strong> · Solutions Architect Associate</li>
+                    <li><strong>University of Bedfordshire</strong> · B.S. Software Engineering, First Class Honors</li>
+                    <li><strong>Code for Good</strong> · 1st-place hackathon winner</li>
+                    <li><strong>Computer &amp; Robotics Club</strong> · President</li>
+                  </ul>
+                </div>
+                <span class="nc-count">5/6</span>
+              </article>
+
+              <!-- SLIDE 6: WHAT'S NEXT -->
+              <article class="nc-slide" aria-label="Slide 6 of 6">
+                <div class="nc-author">
+                  <img class="nc-avatar-img" src="assets/saish-avatar.jpg" alt="Saish Tiwari" width="48" height="48" loading="lazy" decoding="async">
+                  <div>
+                    <strong>Saish Tiwari</strong>
+                    <span>Chantilly, VA · Open to US relocation</span>
+                  </div>
+                </div>
+                <div class="nc-body nc-body-centered">
+                  <h3>What's next?</h3>
+                  <p>Seeking new-grad SWE, Full-Stack, Backend, iOS, or Forward-Deployed roles anywhere in the US.</p>
+                  <div class="nc-actions">
+                    <a class="btn btn-primary btn-sm" href="assets/saish-tiwari-resume.pdf" target="_blank" rel="noopener">View resume ↗</a>
+                    <a class="btn btn-secondary btn-sm" href="mailto:tiwarisaish381@gmail.com">Email me</a>
+                  </div>
+                  <div class="nc-links">
+                    <a href="https://github.com/SaishTiwari" target="_blank" rel="noopener">GitHub</a>
+                    <a href="https://www.linkedin.com/in/saishtiwari/" target="_blank" rel="noopener">LinkedIn</a>
+                  </div>
+                </div>
+                <span class="nc-count">6/6</span>
+              </article>
+
             </div>
           </div>
-        </div>
-        <figcaption>Official public app-guide &amp; App Store imagery for CoreDreams client apps; screens may reflect later releases.</figcaption>
-      </figure>
-    </section>
 
-    <!-- 2. MY CAREER IN A NUTSHELL (MINIMAL EDITORIAL PORTRAIT CAROUSEL) -->
-    <section class="shell nutshell-carousel-section" id="highlights" aria-labelledby="nutshell-heading">
-      <h2 class="nutshell-heading" id="nutshell-heading">My career in a nutshell.</h2>
-
-      <div class="nc-wrap" data-reveal>
-        <button type="button" class="nc-arrow nc-prev" id="nc-prev" aria-label="Previous slide">
-          <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg>
-        </button>
-
-        <div class="nc-viewport" id="nc-viewport" tabindex="0" aria-roledescription="carousel" aria-label="My career in a nutshell slides">
-          <div class="nc-track" id="nc-track">
-
-            <!-- SLIDE 1: HEY, I'M SAISH -->
-            <article class="nc-slide" aria-label="Slide 1 of 6">
-              <div class="nc-author">
-                <img class="nc-avatar-img" src="assets/saish-avatar.jpg" alt="Saish Tiwari" width="48" height="48" decoding="async">
-                <div>
-                  <strong>Saish Tiwari</strong>
-                  <span>Software Engineer</span>
-                </div>
-              </div>
-              <div class="nc-body nc-body-centered">
-                <h3>Hey, I'm Saish.</h3>
-                <p>I talk with users, untangle messy workflows, and turn them into tested, shipped software.</p>
-                <p class="nc-sub">Mobile, backend, cloud, and AI — built end to end.</p>
-              </div>
-              <span class="nc-count">1/6</span>
-            </article>
-
-            <!-- SLIDE 2: COREDREAMS -->
-            <article class="nc-slide" aria-label="Slide 2 of 6">
-              <div class="nc-body">
-                <h3>From conversations to production.</h3>
-                <p>2+ years at CoreDreams shipping Connect Smart Drive, SLYYK, and Amheer for clients across Australia, France, and the UK.</p>
-              </div>
-              <div class="nc-apps-row">
-                <img src="assets/csd-profile.jpg" alt="Connect Smart Drive app screen" width="160" height="346" loading="lazy" decoding="async">
-                <img src="assets/slyyk-vehicle.webp" alt="SLYYK app screen" width="160" height="346" loading="lazy" decoding="async">
-                <img src="assets/amheer-map.webp" alt="Amheer app screen" width="160" height="346" loading="lazy" decoding="async">
-              </div>
-              <span class="nc-count">2/6</span>
-            </article>
-
-            <!-- SLIDE 3: BOJH -->
-            <article class="nc-slide" aria-label="Slide 3 of 6">
-              <div class="nc-body">
-                <h3>50+ conversations. One problem worth solving.</h3>
-                <p>Kathmandu shops had no on-demand app for trucks. I built Bojh's Node.js, Socket.IO &amp; MongoDB backend with Romanized Nepali AI booking.</p>
-              </div>
-              <div class="nc-photo-frame">
-                <img src="assets/bojh-live-ai.jpg" alt="Bojh logistics app with live map tracking and Nepali booking parser" width="1400" height="933" loading="lazy" decoding="async">
-              </div>
-              <span class="nc-count">3/6</span>
-            </article>
-
-            <!-- SLIDE 4: PHOENIX -->
-            <article class="nc-slide nc-slide-dark" aria-label="Slide 4 of 6">
-              <div class="nc-body nc-body-centered">
-                <h3>Things break. I build systems that recover.</h3>
-                <p>Phoenix is a Java 21 library that detects outages, avoids blind restarts, and automatically reroutes traffic.</p>
-                <div class="nc-flow" aria-label="Phoenix recovery stages">
-                  <span>Detect</span><i>→</i><span>Classify</span><i>→</i><span>Recover</span>
-                </div>
-                <p class="nc-meta-line">Published on Maven Central · 1,057 passing JUnit tests</p>
-              </div>
-              <span class="nc-count">4/6</span>
-            </article>
-
-            <!-- SLIDE 5: BEYOND ENGINEERING -->
-            <article class="nc-slide" aria-label="Slide 5 of 6">
-              <div class="nc-body nc-body-centered">
-                <h3>Beyond engineering.</h3>
-                <ul class="nc-facts">
-                  <li><strong>AWS Certified</strong> · Solutions Architect Associate</li>
-                  <li><strong>University of Bedfordshire</strong> · B.S. Software Engineering, First Class Honors</li>
-                  <li><strong>Code for Good</strong> · 1st-place hackathon winner</li>
-                  <li><strong>Computer &amp; Robotics Club</strong> · President</li>
-                </ul>
-              </div>
-              <span class="nc-count">5/6</span>
-            </article>
-
-            <!-- SLIDE 6: WHAT'S NEXT -->
-            <article class="nc-slide" aria-label="Slide 6 of 6">
-              <div class="nc-author">
-                <img class="nc-avatar-img" src="assets/saish-avatar.jpg" alt="Saish Tiwari" width="48" height="48" loading="lazy" decoding="async">
-                <div>
-                  <strong>Saish Tiwari</strong>
-                  <span>Chantilly, VA · Open to US relocation</span>
-                </div>
-              </div>
-              <div class="nc-body nc-body-centered">
-                <h3>What's next?</h3>
-                <p>Seeking new-grad SWE, Full-Stack, Backend, iOS, or Forward-Deployed roles anywhere in the US.</p>
-                <div class="nc-actions">
-                  <a class="btn btn-primary btn-sm" href="assets/saish-tiwari-resume.pdf" target="_blank" rel="noopener">View resume ↗</a>
-                  <a class="btn btn-secondary btn-sm" href="mailto:tiwarisaish381@gmail.com">Email me</a>
-                </div>
-                <div class="nc-links">
-                  <a href="https://github.com/SaishTiwari" target="_blank" rel="noopener">GitHub</a>
-                  <a href="https://www.linkedin.com/in/saishtiwari/" target="_blank" rel="noopener">LinkedIn</a>
-                </div>
-              </div>
-              <span class="nc-count">6/6</span>
-            </article>
-
-          </div>
+          <button type="button" class="nc-arrow nc-next" id="nc-next" aria-label="Next slide">
+            <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg>
+          </button>
         </div>
 
-        <button type="button" class="nc-arrow nc-next" id="nc-next" aria-label="Next slide">
-          <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg>
-        </button>
-      </div>
-
-      <div class="nc-dots" id="nc-dots" role="tablist" aria-label="Choose slide">
-        <button type="button" role="tab" aria-selected="true" aria-label="Slide 1" data-nc-dot="0"></button>
-        <button type="button" role="tab" aria-selected="false" aria-label="Slide 2" data-nc-dot="1"></button>
-        <button type="button" role="tab" aria-selected="false" aria-label="Slide 3" data-nc-dot="2"></button>
-        <button type="button" role="tab" aria-selected="false" aria-label="Slide 4" data-nc-dot="3"></button>
-        <button type="button" role="tab" aria-selected="false" aria-label="Slide 5" data-nc-dot="4"></button>
-        <button type="button" role="tab" aria-selected="false" aria-label="Slide 6" data-nc-dot="5"></button>
+        <div class="nc-dots" id="nc-dots" role="tablist" aria-label="Choose slide">
+          <button type="button" role="tab" aria-selected="true" aria-label="Slide 1" data-nc-dot="0"></button>
+          <button type="button" role="tab" aria-selected="false" aria-label="Slide 2" data-nc-dot="1"></button>
+          <button type="button" role="tab" aria-selected="false" aria-label="Slide 3" data-nc-dot="2"></button>
+          <button type="button" role="tab" aria-selected="false" aria-label="Slide 4" data-nc-dot="3"></button>
+          <button type="button" role="tab" aria-selected="false" aria-label="Slide 5" data-nc-dot="4"></button>
+          <button type="button" role="tab" aria-selected="false" aria-label="Slide 6" data-nc-dot="5"></button>
+        </div>
       </div>
     </section>
 

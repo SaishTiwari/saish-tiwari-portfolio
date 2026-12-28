@@ -50,251 +50,58 @@
   window.addEventListener("resize", updateProgress, { passive: true });
   updateProgress();
 
-  /* ---------------- MY CAREER IN A NUTSHELL (WALNUT -> 6-CARD DECK) ---------------- */
-  const nsShell = document.getElementById("nutshell-shell");
-  const nsIntro = document.getElementById("nutshell-intro");
-  const nsExperience = document.getElementById("nutshell-experience");
-  const crackBtn = document.getElementById("crack-walnut-btn");
-  const recloseBtn = document.getElementById("ns-reclose-btn");
-  const nsViewport = document.getElementById("ns-viewport");
-  const nsDeck = document.getElementById("ns-deck");
-  const nsCards = [...document.querySelectorAll(".ns-card")];
-  const nsSegs = [...document.querySelectorAll(".ns-seg")];
-  const nsJumps = [...document.querySelectorAll("[data-ns-jump]")];
-  const nsPrev = document.getElementById("ns-prev");
-  const nsNext = document.getElementById("ns-next");
-  const nsCounter = document.getElementById("ns-counter");
-  const nsPlayBtn = document.getElementById("ns-play-btn");
-  const nsPlayLabel = document.getElementById("ns-play-label");
+  /* ---------------- MY CAREER IN A NUTSHELL (MINIMAL PORTRAIT CAROUSEL) ---------------- */
+  const ncViewport = document.getElementById("nc-viewport");
+  const ncTrack = document.getElementById("nc-track");
+  const ncPrev = document.getElementById("nc-prev");
+  const ncNext = document.getElementById("nc-next");
+  const ncDots = [...document.querySelectorAll("[data-nc-dot]")];
 
-  if (nsShell && nsDeck && nsCards.length) {
-    const totalCards = nsCards.length;
-    let nsIdx = 0;
-    let isPlaying = false;
-    let nsTimer = null;
-    let dragStartX = 0;
-    let dragDeltaX = 0;
-    let isDragging = false;
+  if (ncTrack && ncDots.length) {
+    const totalSlides = ncDots.length;
+    let ncIdx = 0;
+    let startX = 0;
+    let dragging = false;
 
-    const restartFill = () => {
-      if (!isPlaying) return;
-      nsShell.classList.remove("is-playing");
-      void nsShell.offsetWidth;
-      nsShell.classList.add("is-playing");
-    };
-
-    const goToNsCard = (nextIdx, keepPlaying = isPlaying) => {
-      nsIdx = (nextIdx + totalCards) % totalCards;
-      nsCards.forEach((card, i) => {
-        card.classList.toggle("is-current", i === nsIdx);
-        card.style.transform = "";
+    const showNcSlide = (idx) => {
+      ncIdx = Math.max(0, Math.min(totalSlides - 1, idx));
+      ncTrack.style.transform = `translate3d(-${ncIdx * 100}%, 0, 0)`;
+      if (ncPrev) ncPrev.disabled = ncIdx === 0;
+      if (ncNext) ncNext.disabled = ncIdx === totalSlides - 1;
+      ncDots.forEach((dot, i) => {
+        dot.setAttribute("aria-selected", String(i === ncIdx));
       });
-      if (nsCounter) nsCounter.textContent = `0${nsIdx + 1} / 0${totalCards}`;
-      nsSegs.forEach((seg, i) => {
-        seg.classList.toggle("is-active", i === nsIdx);
-        seg.classList.toggle("is-done", i < nsIdx);
-        seg.setAttribute("aria-selected", String(i === nsIdx));
-      });
-      nsJumps.forEach((btn, i) => btn.classList.toggle("is-active", i === nsIdx));
-      if (keepPlaying) {
-        restartFill();
-        window.clearTimeout(nsTimer);
-        nsTimer = window.setTimeout(() => goToNsCard(nsIdx + 1, true), 5000);
-      }
     };
 
-    const setNsPlaying = (active) => {
-      isPlaying = active;
-      window.clearTimeout(nsTimer);
-      nsPlayBtn?.setAttribute("aria-pressed", String(active));
-      if (nsPlayLabel) nsPlayLabel.textContent = active ? "Pause" : "Play 30s";
-      if (active) {
-        restartFill();
-        nsTimer = window.setTimeout(() => goToNsCard(nsIdx + 1, true), 5000);
-        announce("Playing 30-second nutshell tour");
-      } else {
-        nsShell.classList.remove("is-playing");
-      }
-    };
-
-    /* Crack Open Walnut Interaction */
-    crackBtn?.addEventListener("click", () => {
-      if (nsShell.dataset.state !== "closed") return;
-      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const openDeck = () => {
-        nsShell.dataset.state = "open";
-        if (nsIntro) nsIntro.hidden = true;
-        if (nsExperience) nsExperience.hidden = false;
-        goToNsCard(0, false);
-        nsViewport?.focus({ preventScroll: true });
-        announce("Walnut cracked open. Exploring 6 career cards.");
-      };
-      if (reduceMotion) {
-        openDeck();
-      } else {
-        nsShell.dataset.state = "cracking";
-        window.setTimeout(openDeck, 460);
-      }
+    ncPrev?.addEventListener("click", () => showNcSlide(ncIdx - 1));
+    ncNext?.addEventListener("click", () => showNcSlide(ncIdx + 1));
+    ncDots.forEach((dot) => {
+      dot.addEventListener("click", () => showNcSlide(Number(dot.dataset.ncDot)));
     });
 
-    /* Re-close Walnut to Replay */
-    recloseBtn?.addEventListener("click", () => {
-      setNsPlaying(false);
-      nsShell.dataset.state = "closed";
-      if (nsExperience) nsExperience.hidden = true;
-      if (nsIntro) nsIntro.hidden = false;
-      crackBtn?.focus({ preventScroll: true });
+    ncViewport?.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") { e.preventDefault(); showNcSlide(ncIdx - 1); }
+      else if (e.key === "ArrowRight") { e.preventDefault(); showNcSlide(ncIdx + 1); }
     });
 
-    nsPrev?.addEventListener("click", () => { setNsPlaying(false); goToNsCard(nsIdx - 1, false); });
-    nsNext?.addEventListener("click", () => { setNsPlaying(false); goToNsCard(nsIdx + 1, false); });
-    nsSegs.forEach((seg) => seg.addEventListener("click", () => { setNsPlaying(false); goToNsCard(Number(seg.dataset.nsIdx), false); }));
-    nsJumps.forEach((btn) => btn.addEventListener("click", () => { setNsPlaying(false); goToNsCard(Number(btn.dataset.nsJump), false); }));
-    nsPlayBtn?.addEventListener("click", () => setNsPlaying(!isPlaying));
-
-    nsViewport?.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowLeft") { e.preventDefault(); setNsPlaying(false); goToNsCard(nsIdx - 1, false); }
-      else if (e.key === "ArrowRight") { e.preventDefault(); setNsPlaying(false); goToNsCard(nsIdx + 1, false); }
-    });
-
-    /* Tactile Drag & 3D Tilt Swipe */
-    nsDeck.addEventListener("pointerdown", (e) => {
+    ncViewport?.addEventListener("pointerdown", (e) => {
       if (e.target.closest("a, button")) return;
-      isDragging = true;
-      dragStartX = e.clientX;
-      dragDeltaX = 0;
+      dragging = true;
+      startX = e.clientX;
     });
-    nsDeck.addEventListener("pointermove", (e) => {
-      if (!isDragging) return;
-      dragDeltaX = e.clientX - dragStartX;
-      const activeCard = nsCards[nsIdx];
-      if (activeCard) {
-        const clamped = Math.max(-160, Math.min(160, dragDeltaX));
-        activeCard.style.transform = `translateX(${clamped * 0.7}px) rotate(${clamped * 0.025}deg) rotateY(${clamped * -0.04}deg)`;
+    ncViewport?.addEventListener("pointerup", (e) => {
+      if (!dragging) return;
+      dragging = false;
+      const dx = e.clientX - startX;
+      if (Math.abs(dx) > 44) {
+        showNcSlide(dx > 0 ? ncIdx - 1 : ncIdx + 1);
       }
     });
-    const finishNsDrag = () => {
-      if (!isDragging) return;
-      isDragging = false;
-      const activeCard = nsCards[nsIdx];
-      if (activeCard) activeCard.style.transform = "";
-      if (Math.abs(dragDeltaX) > 52) {
-        setNsPlaying(false);
-        goToNsCard(dragDeltaX > 0 ? nsIdx - 1 : nsIdx + 1, false);
-      }
-    };
-    nsDeck.addEventListener("pointerup", finishNsDrag);
-    nsDeck.addEventListener("pointercancel", finishNsDrag);
-    nsDeck.addEventListener("pointerleave", finishNsDrag);
-
-    /* Card 1: Talks / Thinks / Solves / Delivers */
-    const verbCopy = {
-      talks: { label: "Client-facing engineering", text: "I sit directly with international clients to untangle messy business workflows — before a single ticket hits Jira." },
-      thinks: { label: "Product & systems scoping", text: "I translate ambiguous ideas into scoped requirements, clean architectures, and realistic sprint milestones." },
-      solves: { label: "Full-stack & mobile craft", text: "Hands-on across SwiftUI, Java 21/Spring Boot, Node.js, React, PostgreSQL, MongoDB, AWS, and AI integrations." },
-      delivers: { label: "Tested, shipped outcomes", text: "From TestFlight beta reviews to App Store launches and Maven Central releases with 1,057 passing JUnit tests." }
-    };
-    const verbBtns = [...document.querySelectorAll("[data-ns-verb]")];
-    const verbLabel = document.getElementById("ns-verb-label");
-    const verbText = document.getElementById("ns-verb-copy");
-    verbBtns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        setNsPlaying(false);
-        const item = verbCopy[btn.dataset.nsVerb];
-        if (!item) return;
-        verbBtns.forEach((b) => { b.classList.toggle("is-active", b === btn); b.setAttribute("aria-pressed", String(b === btn)); });
-        if (verbLabel) verbLabel.textContent = item.label;
-        if (verbText) verbText.textContent = item.text;
-      });
+    ncViewport?.addEventListener("pointercancel", () => {
+      dragging = false;
     });
 
-    /* Card 2: CoreDreams 3-App Switcher */
-    const nsApps = {
-      csd: { img: "assets/csd-profile.jpg", alt: "Connect Smart Drive app screenshot", html: "<strong>Connect Smart Drive:</strong> Owned client discovery, SwiftUI driver &amp; fleet flows, and TestFlight-to-App Store releases across a 15-member team." },
-      slyyk: { img: "assets/slyyk-vehicle.webp", alt: "SLYYK ride booking app screenshot", html: "<strong>SLYYK (Australia):</strong> Aligned Jira sprints with engineering &amp; QA, contributed Swift booking &amp; Stripe flows, and rolled out App Store releases." },
-      amheer: { img: "assets/amheer-map.webp", alt: "Amheer chauffeur app screenshot", html: "<strong>Amheer (France &amp; UK):</strong> Led client reviews, Swift map &amp; Firebase Crashlytics updates, and TestFlight beta cycles through launch." }
-    };
-    const nsAppBtns = [...document.querySelectorAll("[data-ns-app]")];
-    const nsExpImg = document.getElementById("ns-exp-img");
-    const nsExpDetail = document.getElementById("ns-exp-detail");
-    nsAppBtns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        setNsPlaying(false);
-        const a = nsApps[btn.dataset.nsApp];
-        if (!a) return;
-        nsAppBtns.forEach((b) => { b.classList.toggle("is-active", b === btn); b.setAttribute("aria-pressed", String(b === btn)); });
-        if (nsExpImg) { nsExpImg.src = a.img; nsExpImg.alt = a.alt; }
-        if (nsExpDetail) nsExpDetail.innerHTML = a.html;
-      });
-    });
-
-    /* Card 3: Bojh Nepali Parser */
-    const nsBojhItems = [
-      { msg: "“Thimi Chowk samma 3 carton lagidinu.”", veh: "Mini Van · 2T", fare: "NPR 950", meta: "Drop-off: Thimi Chowk · 3 cartons", ne: "तपाईंको चालक बाटोमा हुनुहुन्छ।" },
-      { msg: "“Kalanki bata Patan 12 bora cement pathaunu parne.”", veh: "Pickup Truck · 4T", fare: "NPR 1,650", meta: "Route: Kalanki → Patan · 12 sacks cement", ne: "कलंकीबाट पाटनको लागि चालक तोकियो।" },
-      { msg: "“Koteshwor hardware pasal ma 5 bundle pipe puryaunu.”", veh: "Flatbed Mini-Truck · 6T", fare: "NPR 2,100", meta: "Drop-off: Koteshwor Hardware · 5 bundles pipe", ne: "मिनी-ट्रक कोटेश्वरतर्फ आउँदैछ।" }
-    ];
-    const nsBojhBtns = [...document.querySelectorAll("[data-ns-bojh]")];
-    const nsBojhMsg = document.getElementById("ns-bojh-msg");
-    const nsBojhVeh = document.getElementById("ns-bojh-veh");
-    const nsBojhFare = document.getElementById("ns-bojh-fare");
-    const nsBojhMeta = document.getElementById("ns-bojh-meta");
-    const nsBojhNe = document.getElementById("ns-bojh-ne");
-    nsBojhBtns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        setNsPlaying(false);
-        const d = nsBojhItems[Number(btn.dataset.nsBojh)];
-        if (!d) return;
-        nsBojhBtns.forEach((b) => { b.classList.toggle("is-active", b === btn); b.setAttribute("aria-pressed", String(b === btn)); });
-        if (nsBojhMsg) nsBojhMsg.textContent = d.msg;
-        if (nsBojhVeh) nsBojhVeh.textContent = d.veh;
-        if (nsBojhFare) nsBojhFare.textContent = d.fare;
-        if (nsBojhMeta) nsBojhMeta.textContent = d.meta;
-        if (nsBojhNe) nsBojhNe.textContent = d.ne;
-      });
-    });
-
-    /* Card 4: Phoenix Interactive Console */
-    const nsSim = document.getElementById("ns-phoenix-sim");
-    const nsSimPill = document.getElementById("ns-sim-pill");
-    const nsSimOut = document.getElementById("ns-sim-out");
-    const nsSimBtns = [...document.querySelectorAll("[data-ns-sim]")];
-    const nsSimMap = {
-      healthy: { pill: "200 OK · 38 ms", out: "[ok] heartbeats steady · circuit CLOSED" },
-      slow: { pill: "1,420 ms · slow", out: "[classified] transient delay · restart suppressed; backoff active" },
-      crash: { pill: "503 · rerouted", out: "[healed] circuit OPEN · rerouted to payment-2; restart queued" }
-    };
-    nsSimBtns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        setNsPlaying(false);
-        const key = btn.dataset.nsSim;
-        const cfg = nsSimMap[key];
-        if (!cfg || !nsSim) return;
-        nsSim.dataset.state = key;
-        nsSimBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
-        if (nsSimPill) nsSimPill.textContent = cfg.pill;
-        if (nsSimOut) nsSimOut.textContent = cfg.out;
-      });
-    });
-
-    /* Card 6: Role Fit Selector */
-    const nsRoles = {
-      swe: "Full-lifecycle builder across Java/Spring Boot, Node.js, React, SwiftUI, PostgreSQL, Docker & AWS — owning features from database to UI.",
-      fde: "2+ years working directly with clients in Australia, France & UK to scope messy workflows, ship production code, and keep stakeholders happy.",
-      backend: "Published Phoenix (Java 21, Maven Central, 1,057 JUnit tests) plus Node.js/Express, Spring Boot, Socket.IO, MongoDB & PostgreSQL backends.",
-      ios: "Shipped 3 commercial Swift/SwiftUI (MVVM) chauffeur apps with maps, Stripe payments, Firebase Auth/Crashlytics & TestFlight-to-App Store releases."
-    };
-    const nsRoleBtns = [...document.querySelectorAll("[data-ns-role]")];
-    const nsRoleOut = document.getElementById("ns-role-readout");
-    nsRoleBtns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        setNsPlaying(false);
-        const txt = nsRoles[btn.dataset.nsRole];
-        if (!txt) return;
-        nsRoleBtns.forEach((b) => { b.classList.toggle("is-active", b === btn); b.setAttribute("aria-pressed", String(b === btn)); });
-        if (nsRoleOut) nsRoleOut.textContent = txt;
-      });
-    });
+    showNcSlide(0);
   }
 
   /* ---------------- HERO CLIENT APP SWITCHER ---------------- */

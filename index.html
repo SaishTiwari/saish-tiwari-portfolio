@@ -116,334 +116,120 @@
       </figure>
     </section>
 
-    <!-- 2. MY CAREER IN A NUTSHELL (INTERACTIVE WALNUT -> 6-CARD DECK) -->
-    <section class="shell nutshell-section" id="highlights" aria-labelledby="nutshell-heading">
-      <div class="nutshell-shell" id="nutshell-shell" data-state="closed" data-reveal>
+    <!-- 2. MY CAREER IN A NUTSHELL (MINIMAL EDITORIAL PORTRAIT CAROUSEL) -->
+    <section class="shell nutshell-carousel-section" id="highlights" aria-labelledby="nutshell-heading">
+      <h2 class="nutshell-heading" id="nutshell-heading">My career in a nutshell.</h2>
 
-        <!-- OPENING VIEW: TACTILE WALNUT -->
-        <div class="nutshell-intro" id="nutshell-intro">
-          <button type="button" class="walnut-stage-btn" id="crack-walnut-btn" aria-label="Crack open the walnut to explore my career in 30 seconds">
-            <span class="walnut-glow" aria-hidden="true"></span>
-            <svg class="walnut-svg" viewBox="0 0 240 240" width="208" height="208" aria-hidden="true">
-              <defs>
-                <radialGradient id="shellWarmL" cx="38%" cy="32%" r="68%">
-                  <stop offset="0%" stop-color="#D7A97C"/>
-                  <stop offset="48%" stop-color="#A67449"/>
-                  <stop offset="100%" stop-color="#6B4326"/>
-                </radialGradient>
-                <radialGradient id="shellWarmR" cx="62%" cy="32%" r="68%">
-                  <stop offset="0%" stop-color="#CFA072"/>
-                  <stop offset="52%" stop-color="#9B693F"/>
-                  <stop offset="100%" stop-color="#5E381E"/>
-                </radialGradient>
-                <linearGradient id="seamLight" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#F2EFE7" stop-opacity="0"/>
-                  <stop offset="50%" stop-color="#F6DFC0" stop-opacity="0.95"/>
-                  <stop offset="100%" stop-color="#F2EFE7" stop-opacity="0"/>
-                </linearGradient>
-                <filter id="walnutDrop" x="-20%" y="-20%" width="140%" height="145%">
-                  <feDropShadow dx="0" dy="14" stdDeviation="10" flood-color="#0D1B2A" flood-opacity="0.22"/>
-                </filter>
-              </defs>
+      <div class="nc-wrap" data-reveal>
+        <button type="button" class="nc-arrow nc-prev" id="nc-prev" aria-label="Previous slide">
+          <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg>
+        </button>
 
-              <!-- Soft Ground Shadow -->
-              <ellipse class="walnut-shadow" cx="120" cy="210" rx="54" ry="11" fill="#0D1B2A" opacity="0.16"/>
+        <div class="nc-viewport" id="nc-viewport" tabindex="0" aria-roledescription="carousel" aria-label="My career in a nutshell slides">
+          <div class="nc-track" id="nc-track">
 
-              <!-- Inner Core Glow (peeks through seam on hover/crack) -->
-              <ellipse class="walnut-core-glow" cx="120" cy="118" rx="18" ry="62" fill="url(#seamLight)"/>
+            <!-- SLIDE 1: HEY, I'M SAISH -->
+            <article class="nc-slide" aria-label="Slide 1 of 6">
+              <div class="nc-author">
+                <span class="nc-avatar" aria-hidden="true">ST</span>
+                <div>
+                  <strong>Saish Tiwari</strong>
+                  <span>Software Engineer</span>
+                </div>
+              </div>
+              <div class="nc-body nc-body-centered">
+                <h3>Hey, I'm Saish.</h3>
+                <p>I talk with users, untangle messy workflows, and turn them into tested, shipped software.</p>
+                <p class="nc-sub">Mobile, backend, cloud, and AI — built end to end.</p>
+              </div>
+              <span class="nc-count">1/6</span>
+            </article>
 
-              <!-- Left Half of Walnut -->
-              <g class="walnut-half walnut-left" filter="url(#walnutDrop)">
-                <path d="M119 36 C96 36, 72 48, 58 72 C44 96, 42 134, 54 162 C66 188, 92 202, 119 202 Z" fill="url(#shellWarmL)" stroke="#4C2D17" stroke-width="2.2" stroke-linejoin="round"/>
-                <!-- Sculpted Organic Ridges -->
-                <path d="M107 52 C88 60, 74 78, 70 100" fill="none" stroke="#5E3A20" stroke-width="2.2" stroke-linecap="round" opacity="0.55"/>
-                <path d="M108 76 C84 86, 68 108, 66 134" fill="none" stroke="#5E3A20" stroke-width="2" stroke-linecap="round" opacity="0.48"/>
-                <path d="M106 108 C84 118, 74 140, 76 164" fill="none" stroke="#5E3A20" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
-                <path d="M108 144 C92 152, 84 168, 90 184" fill="none" stroke="#5E3A20" stroke-width="2" stroke-linecap="round" opacity="0.48"/>
-                <!-- Subtle Highlight -->
-                <path d="M98 58 C82 70, 72 88, 68 106" fill="none" stroke="#F0CFA8" stroke-width="2.4" stroke-linecap="round" opacity="0.45"/>
-                <path d="M84 128 C78 142, 78 156, 84 168" fill="none" stroke="#F0CFA8" stroke-width="1.8" stroke-linecap="round" opacity="0.32"/>
-              </g>
+            <!-- SLIDE 2: COREDREAMS -->
+            <article class="nc-slide" aria-label="Slide 2 of 6">
+              <div class="nc-body">
+                <h3>From conversations to production.</h3>
+                <p>2+ years at CoreDreams shipping Connect Smart Drive, SLYYK, and Amheer for clients across Australia, France, and the UK.</p>
+              </div>
+              <div class="nc-apps-row">
+                <img src="assets/csd-profile.jpg" alt="Connect Smart Drive app screen" width="160" height="346" loading="lazy" decoding="async">
+                <img src="assets/slyyk-vehicle.webp" alt="SLYYK app screen" width="160" height="346" loading="lazy" decoding="async">
+                <img src="assets/amheer-map.webp" alt="Amheer app screen" width="160" height="346" loading="lazy" decoding="async">
+              </div>
+              <span class="nc-count">2/6</span>
+            </article>
 
-              <!-- Right Half of Walnut -->
-              <g class="walnut-half walnut-right" filter="url(#walnutDrop)">
-                <path d="M121 36 C144 36, 168 48, 182 72 C196 96, 198 134, 186 162 C174 188, 148 202, 121 202 Z" fill="url(#shellWarmR)" stroke="#4C2D17" stroke-width="2.2" stroke-linejoin="round"/>
-                <!-- Sculpted Organic Ridges -->
-                <path d="M133 52 C152 60, 166 78, 170 100" fill="none" stroke="#4D2E18" stroke-width="2.2" stroke-linecap="round" opacity="0.55"/>
-                <path d="M132 76 C156 86, 172 108, 174 134" fill="none" stroke="#4D2E18" stroke-width="2" stroke-linecap="round" opacity="0.48"/>
-                <path d="M134 108 C156 118, 166 140, 164 164" fill="none" stroke="#4D2E18" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
-                <path d="M132 144 C148 152, 156 168, 150 184" fill="none" stroke="#4D2E18" stroke-width="2" stroke-linecap="round" opacity="0.48"/>
-                <!-- Subtle Highlight -->
-                <path d="M142 58 C156 70, 166 86, 170 104" fill="none" stroke="#EAC49A" stroke-width="2" stroke-linecap="round" opacity="0.34"/>
-              </g>
+            <!-- SLIDE 3: BOJH -->
+            <article class="nc-slide" aria-label="Slide 3 of 6">
+              <div class="nc-body">
+                <h3>50+ conversations. One problem worth solving.</h3>
+                <p>Kathmandu shops had no on-demand app for trucks. I built Bojh's Node.js, Socket.IO &amp; MongoDB backend with Romanized Nepali AI booking.</p>
+              </div>
+              <div class="nc-photo-frame">
+                <img src="assets/bojh-live-ai.jpg" alt="Bojh logistics app with live map tracking and Nepali booking parser" width="1400" height="933" loading="lazy" decoding="async">
+              </div>
+              <span class="nc-count">3/6</span>
+            </article>
 
-              <!-- Center Seam Crack Line -->
-              <path class="walnut-seam" d="M120 35 L118 68 L122 102 L118 138 L122 170 L120 203" fill="none" stroke="#3F2411" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- SLIDE 4: PHOENIX -->
+            <article class="nc-slide nc-slide-dark" aria-label="Slide 4 of 6">
+              <div class="nc-body nc-body-centered">
+                <h3>Things break. I build systems that recover.</h3>
+                <p>Phoenix is a Java 21 library that detects outages, avoids blind restarts, and automatically reroutes traffic.</p>
+                <div class="nc-flow" aria-label="Phoenix recovery stages">
+                  <span>Detect</span><i>→</i><span>Classify</span><i>→</i><span>Recover</span>
+                </div>
+                <p class="nc-meta-line">Published on Maven Central · 1,057 passing JUnit tests</p>
+              </div>
+              <span class="nc-count">4/6</span>
+            </article>
 
-              <!-- Tiny Burst Crumbs (animate only on crack) -->
-              <circle class="crumb crumb-1" cx="120" cy="70" r="3.2" fill="#B58253"/>
-              <circle class="crumb crumb-2" cx="120" cy="112" r="2.6" fill="#D7A97C"/>
-              <circle class="crumb crumb-3" cx="120" cy="148" r="3.4" fill="#8C5B34"/>
-              <circle class="crumb crumb-4" cx="120" cy="90" r="2.2" fill="#E8C69F"/>
-              <circle class="crumb crumb-5" cx="120" cy="130" r="2.8" fill="#A67449"/>
-            </svg>
-            <span class="walnut-tap-cue">Tap to crack open</span>
-          </button>
+            <!-- SLIDE 5: BEYOND ENGINEERING -->
+            <article class="nc-slide" aria-label="Slide 5 of 6">
+              <div class="nc-body nc-body-centered">
+                <h3>Beyond engineering.</h3>
+                <ul class="nc-facts">
+                  <li><strong>AWS Certified</strong> · Solutions Architect Associate</li>
+                  <li><strong>University of Bedfordshire</strong> · B.S. Software Engineering, First Class Honors</li>
+                  <li><strong>Code for Good</strong> · 1st-place hackathon winner</li>
+                  <li><strong>Computer &amp; Robotics Club</strong> · President</li>
+                </ul>
+              </div>
+              <span class="nc-count">5/6</span>
+            </article>
 
-          <div class="nutshell-intro-copy">
-            <h2 id="nutshell-heading">My career in a nutshell. <span>Literally.</span></h2>
-            <p>30 seconds. Everything worth knowing.</p>
+            <!-- SLIDE 6: WHAT'S NEXT -->
+            <article class="nc-slide" aria-label="Slide 6 of 6">
+              <div class="nc-body nc-body-centered">
+                <h3>What's next?</h3>
+                <p>Seeking new-grad SWE, Full-Stack, Backend, iOS, or Forward-Deployed roles anywhere in the US.</p>
+                <div class="nc-actions">
+                  <a class="btn btn-primary btn-sm" href="assets/saish-tiwari-resume.pdf" target="_blank" rel="noopener">View resume ↗</a>
+                  <a class="btn btn-secondary btn-sm" href="mailto:tiwarisaish381@gmail.com">Email me</a>
+                </div>
+                <div class="nc-links">
+                  <a href="https://github.com/SaishTiwari" target="_blank" rel="noopener">GitHub</a>
+                  <a href="https://www.linkedin.com/in/saishtiwari/" target="_blank" rel="noopener">LinkedIn</a>
+                </div>
+              </div>
+              <span class="nc-count">6/6</span>
+            </article>
+
           </div>
         </div>
 
-        <!-- REVEALED VIEW: 6 COLLECTIBLE INTERACTIVE CARDS -->
-        <div class="nutshell-experience" id="nutshell-experience" hidden>
-          <div class="ns-topbar">
-            <div class="ns-title-group">
-              <span class="ns-brand-chip">In a nutshell</span>
-              <span class="ns-timer-label" id="ns-counter" aria-live="polite">01 / 06</span>
-            </div>
+        <button type="button" class="nc-arrow nc-next" id="nc-next" aria-label="Next slide">
+          <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg>
+        </button>
+      </div>
 
-            <div class="ns-controls">
-              <button type="button" class="ns-ctrl-btn ns-play-btn" id="ns-play-btn" aria-pressed="false">
-                <span class="ns-play-dot" aria-hidden="true"></span>
-                <span id="ns-play-label">Play 30s</span>
-              </button>
-              <button type="button" class="ns-icon-btn" id="ns-prev" aria-label="Previous card">
-                <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg>
-              </button>
-              <button type="button" class="ns-icon-btn" id="ns-next" aria-label="Next card">
-                <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg>
-              </button>
-              <button type="button" class="ns-ctrl-btn" id="ns-reclose-btn" title="Close walnut and replay">Replay shell</button>
-            </div>
-          </div>
-
-          <!-- 6-Segment 30-Second Progress Bar (5s per card) -->
-          <div class="ns-progress" role="tablist" aria-label="Choose career card">
-            <button type="button" class="ns-seg is-active" data-ns-idx="0" role="tab" aria-selected="true" aria-label="Card 1: Who am I?"><span></span></button>
-            <button type="button" class="ns-seg" data-ns-idx="1" role="tab" aria-selected="false" aria-label="Card 2: Professional experience"><span></span></button>
-            <button type="button" class="ns-seg" data-ns-idx="2" role="tab" aria-selected="false" aria-label="Card 3: Bojh"><span></span></button>
-            <button type="button" class="ns-seg" data-ns-idx="3" role="tab" aria-selected="false" aria-label="Card 4: Phoenix"><span></span></button>
-            <button type="button" class="ns-seg" data-ns-idx="4" role="tab" aria-selected="false" aria-label="Card 5: Beyond the code"><span></span></button>
-            <button type="button" class="ns-seg" data-ns-idx="5" role="tab" aria-selected="false" aria-label="Card 6: What's next?"><span></span></button>
-          </div>
-
-          <!-- Collectible 3D-Depth Card Deck -->
-          <div class="ns-deck-stage" id="ns-viewport" tabindex="0" aria-roledescription="carousel" aria-label="My career in a nutshell cards">
-            <div class="ns-stack-ghost ns-ghost-2" aria-hidden="true"></div>
-            <div class="ns-stack-ghost ns-ghost-1" aria-hidden="true"></div>
-
-            <div class="ns-deck" id="ns-deck">
-
-              <!-- CARD 1: WHO AM I? (Editorial Poster Layout) -->
-              <article class="ns-card ns-card-identity is-current" data-ns-card="0">
-                <div class="ns-card-head">
-                  <span class="ns-kicker">01 · Who am I?</span>
-                  <span class="ns-stamp">Saish Tiwari · SWE</span>
-                </div>
-                <div class="ns-identity-grid">
-                  <div class="ns-mantra-col">
-                    <p class="ns-lead-tag">Tap a verb to see the proof:</p>
-                    <div class="ns-verb-stack" role="group" aria-label="Explore core strengths">
-                      <button type="button" class="ns-verb is-active" data-ns-verb="talks" aria-pressed="true">Talks<span>.</span></button>
-                      <button type="button" class="ns-verb" data-ns-verb="thinks" aria-pressed="false">Thinks<span>.</span></button>
-                      <button type="button" class="ns-verb" data-ns-verb="solves" aria-pressed="false">Solves<span>.</span></button>
-                      <button type="button" class="ns-verb" data-ns-verb="delivers" aria-pressed="false">Delivers<span>.</span></button>
-                    </div>
-                  </div>
-                  <div class="ns-identity-note">
-                    <div class="ns-proof-quote" aria-live="polite">
-                      <span class="ns-quote-label" id="ns-verb-label">Client-facing engineering</span>
-                      <p id="ns-verb-copy">I sit directly with international clients to untangle messy business workflows — before a single ticket hits Jira.</p>
-                    </div>
-                    <p class="ns-takeaway"><strong>Takeaway:</strong> A software engineer who bridges customer conversations and production code.</p>
-                  </div>
-                </div>
-              </article>
-
-              <!-- CARD 2: MY PROFESSIONAL EXPERIENCE (Deep Navy Commercial Showcase) -->
-              <article class="ns-card ns-card-navy" data-ns-card="1">
-                <div class="ns-card-head">
-                  <span class="ns-kicker">02 · My professional experience</span>
-                  <span class="ns-stamp">CoreDreams · 2+ years</span>
-                </div>
-                <div class="ns-exp-grid">
-                  <div class="ns-exp-copy">
-                    <h3>3 shipped commercial apps across 3 international markets.</h3>
-                    <p class="ns-exp-markets">Australia · France · United Kingdom</p>
-                    <p id="ns-exp-detail"><strong>Connect Smart Drive:</strong> Owned client discovery, SwiftUI driver &amp; fleet flows, and TestFlight-to-App Store releases across a 15-member team.</p>
-                    <div class="ns-chip-row" role="group" aria-label="Inspect shipped client app">
-                      <button type="button" class="ns-dark-chip is-active" data-ns-app="csd" aria-pressed="true">Connect Smart Drive</button>
-                      <button type="button" class="ns-dark-chip" data-ns-app="slyyk" aria-pressed="false">SLYYK · AU</button>
-                      <button type="button" class="ns-dark-chip" data-ns-app="amheer" aria-pressed="false">Amheer · FR/UK</button>
-                    </div>
-                    <a class="ns-link-light" href="#experience">Explore full CoreDreams experience ↓</a>
-                  </div>
-                  <div class="ns-phone-stage">
-                    <div class="ns-phone-shell">
-                      <img id="ns-exp-img" src="assets/csd-profile.jpg" alt="Connect Smart Drive app screenshot" width="220" height="476" decoding="async">
-                    </div>
-                  </div>
-                </div>
-              </article>
-
-              <!-- CARD 3: BOJH (Warm Sand Split Story + Live Nepali Parser) -->
-              <article class="ns-card ns-card-warm" data-ns-card="2">
-                <div class="ns-card-head">
-                  <span class="ns-kicker">03 · Bojh · Logistics + AI</span>
-                  <span class="ns-stamp">Backend Lead · Kathmandu</span>
-                </div>
-                <div class="ns-bojh-grid">
-                  <div class="ns-bojh-copy">
-                    <div class="ns-big-stat">
-                      <strong>50+</strong>
-                      <span>small-business owners interviewed to uncover Kathmandu's freight gap</span>
-                    </div>
-                    <p>Built the Node.js, MongoDB, Firebase &amp; Socket.IO backend plus GPT-4o-mini parsing so shopkeepers can text naturally in Romanized Nepali.</p>
-                    <a class="ns-link-dark" href="#bojh">Inspect Bojh case study ↓</a>
-                  </div>
-                  <div class="ns-bojh-widget">
-                    <span class="ns-widget-label">Tap a Romanized Nepali request:</span>
-                    <div class="ns-chip-row" role="group" aria-label="Try sample Nepali delivery text">
-                      <button type="button" class="ns-light-chip is-active" data-ns-bojh="0" aria-pressed="true">Thimi · 3 cartons</button>
-                      <button type="button" class="ns-light-chip" data-ns-bojh="1" aria-pressed="false">Patan · Cement</button>
-                      <button type="button" class="ns-light-chip" data-ns-bojh="2" aria-pressed="false">Koteshwor · Pipes</button>
-                    </div>
-                    <div class="ns-chat-in" id="ns-bojh-msg">“Thimi Chowk samma 3 carton lagidinu.”</div>
-                    <div class="ns-booking-out" aria-live="polite">
-                      <div class="ns-booking-top">
-                        <strong id="ns-bojh-veh">Mini Van · 2T</strong>
-                        <span id="ns-bojh-fare">NPR 950</span>
-                      </div>
-                      <small id="ns-bojh-meta">Drop-off: Thimi Chowk · 3 cartons</small>
-                      <p class="ns-booking-ne" lang="ne" id="ns-bojh-ne">तपाईंको चालक बाटोमा हुनुहुन्छ।</p>
-                    </div>
-                  </div>
-                </div>
-              </article>
-
-              <!-- CARD 4: PHOENIX (Interactive Distributed Systems Console) -->
-              <article class="ns-card ns-card-console" data-ns-card="3">
-                <div class="ns-card-head">
-                  <span class="ns-kicker">04 · Phoenix · Java 21</span>
-                  <span class="ns-stamp">Maven Central · v1.0.1</span>
-                </div>
-                <div class="ns-phoenix-grid">
-                  <div class="ns-phoenix-copy">
-                    <div class="ns-big-stat is-light">
-                      <strong>1,057</strong>
-                      <span>passing JUnit tests protecting a self-healing Java library</span>
-                    </div>
-                    <p>Distinguishes brief latency spikes from real outages before tripping circuit breakers, restarting instances, or rerouting traffic.</p>
-                    <a class="ns-link-light" href="#phoenix">See Phoenix code &amp; Maven artifact ↓</a>
-                  </div>
-                  <div class="ns-sim-panel" id="ns-phoenix-sim" data-state="healthy">
-                    <div class="ns-sim-top">
-                      <code>payment-service</code>
-                      <span class="ns-sim-pill" id="ns-sim-pill">200 OK · 38 ms</span>
-                    </div>
-                    <div class="ns-sim-graph" aria-hidden="true">
-                      <div class="ns-node"><i></i><span>gateway</span></div>
-                      <div class="ns-wires"><span class="w1"></span><span class="w2"></span></div>
-                      <div class="ns-targets">
-                        <div class="ns-node np"><i></i><span>payment-1</span></div>
-                        <div class="ns-node nb"><i></i><span>payment-2</span></div>
-                      </div>
-                    </div>
-                    <div class="ns-chip-row" role="group" aria-label="Simulate service condition">
-                      <button type="button" class="ns-dark-chip is-danger" data-ns-sim="crash">Crash payment-1</button>
-                      <button type="button" class="ns-dark-chip" data-ns-sim="slow">Slowdown</button>
-                      <button type="button" class="ns-dark-chip is-active" data-ns-sim="healthy">Healthy</button>
-                    </div>
-                    <code class="ns-sim-out" id="ns-sim-out">[ok] heartbeats steady · circuit CLOSED</code>
-                  </div>
-                </div>
-              </article>
-
-              <!-- CARD 5: BEYOND THE CODE (4-Tile Editorial Proof Grid) -->
-              <article class="ns-card ns-card-ice" data-ns-card="4">
-                <div class="ns-card-head">
-                  <span class="ns-kicker">05 · Beyond the code</span>
-                  <span class="ns-stamp">Cloud · Degree · Leadership</span>
-                </div>
-                <div class="ns-beyond-wrap">
-                  <h3>Certified in the cloud, proven under pressure.</h3>
-                  <div class="ns-quad-grid">
-                    <div class="ns-quad-item is-navy">
-                      <span>Cloud Certification</span>
-                      <strong>AWS Solutions Architect — Associate</strong>
-                      <small>Verified Jun 2025 – Jun 2028</small>
-                    </div>
-                    <div class="ns-quad-item">
-                      <span>University Education</span>
-                      <strong>B.S. Software Engineering</strong>
-                      <small>University of Bedfordshire · First Class Honors · Dec 2026</small>
-                    </div>
-                    <div class="ns-quad-item">
-                      <span>Hackathon Victory</span>
-                      <strong>1st Place · Code for Good</strong>
-                      <small>Awarded top prize for a sustainability build</small>
-                    </div>
-                    <div class="ns-quad-item">
-                      <span>Leadership</span>
-                      <strong>President · Computer &amp; Robotics Club</strong>
-                      <small>Led hackathons, technical events &amp; coding challenges</small>
-                    </div>
-                  </div>
-                  <div class="ns-beyond-foot">
-                    <a class="ns-link-dark" href="#education">Explore education &amp; college projects ↓</a>
-                    <a class="ns-link-dark" href="#about">Verify AWS credential ↓</a>
-                  </div>
-                </div>
-              </article>
-
-              <!-- CARD 6: WHAT'S NEXT? (Finale Card with Role Matcher + Instant CTAs) -->
-              <article class="ns-card ns-card-finale" data-ns-card="5">
-                <div class="ns-card-head">
-                  <span class="ns-kicker">06 · What's next?</span>
-                  <span class="ns-stamp">Chantilly, VA · Open to US Relocation</span>
-                </div>
-                <div class="ns-finale-grid">
-                  <div class="ns-finale-copy">
-                    <h3>Ready to build what's next with your team.</h3>
-                    <p>Tap a role to see how my background maps directly to what you're hiring for:</p>
-                    <div class="ns-chip-row" role="group" aria-label="Choose target role">
-                      <button type="button" class="ns-dark-chip is-active" data-ns-role="swe" aria-pressed="true">SWE / Full-Stack</button>
-                      <button type="button" class="ns-dark-chip" data-ns-role="fde" aria-pressed="false">Forward-Deployed</button>
-                      <button type="button" class="ns-dark-chip" data-ns-role="backend" aria-pressed="false">Backend</button>
-                      <button type="button" class="ns-dark-chip" data-ns-role="ios" aria-pressed="false">iOS / Mobile</button>
-                    </div>
-                    <p class="ns-role-readout" id="ns-role-readout" aria-live="polite">Full-lifecycle builder across Java/Spring Boot, Node.js, React, SwiftUI, PostgreSQL, Docker &amp; AWS — owning features from database to UI.</p>
-                  </div>
-                  <div class="ns-finale-actions">
-                    <a class="ns-cta-primary" href="assets/saish-tiwari-resume.pdf" target="_blank" rel="noopener">View Resume PDF ↗</a>
-                    <a class="ns-cta-secondary" href="mailto:tiwarisaish381@gmail.com">tiwarisaish381@gmail.com</a>
-                    <div class="ns-mini-links">
-                      <button type="button" class="ns-copy-btn" data-copy="tiwarisaish381@gmail.com">Copy email</button>
-                      <a href="https://github.com/SaishTiwari" target="_blank" rel="noopener">GitHub</a>
-                      <a href="https://www.linkedin.com/in/saishtiwari/" target="_blank" rel="noopener">LinkedIn</a>
-                    </div>
-                  </div>
-                </div>
-              </article>
-
-            </div>
-          </div>
-
-          <div class="ns-footer-bar">
-            <div class="ns-pill-nav" role="group" aria-label="Jump directly to card">
-              <button type="button" class="ns-jump is-active" data-ns-jump="0">Who am I</button>
-              <button type="button" class="ns-jump" data-ns-jump="1">Experience</button>
-              <button type="button" class="ns-jump" data-ns-jump="2">Bojh</button>
-              <button type="button" class="ns-jump" data-ns-jump="3">Phoenix</button>
-              <button type="button" class="ns-jump" data-ns-jump="4">Beyond code</button>
-              <button type="button" class="ns-jump" data-ns-jump="5">What's next</button>
-            </div>
-            <span class="ns-gesture-hint">Swipe, drag, or press ← →</span>
-          </div>
-        </div>
-
+      <div class="nc-dots" id="nc-dots" role="tablist" aria-label="Choose slide">
+        <button type="button" role="tab" aria-selected="true" aria-label="Slide 1" data-nc-dot="0"></button>
+        <button type="button" role="tab" aria-selected="false" aria-label="Slide 2" data-nc-dot="1"></button>
+        <button type="button" role="tab" aria-selected="false" aria-label="Slide 3" data-nc-dot="2"></button>
+        <button type="button" role="tab" aria-selected="false" aria-label="Slide 4" data-nc-dot="3"></button>
+        <button type="button" role="tab" aria-selected="false" aria-label="Slide 5" data-nc-dot="4"></button>
+        <button type="button" role="tab" aria-selected="false" aria-label="Slide 6" data-nc-dot="5"></button>
       </div>
     </section>
 

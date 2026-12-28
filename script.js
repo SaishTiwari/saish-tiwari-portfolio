@@ -146,6 +146,110 @@
     });
   });
 
+  /* ---------------- BOJH CHAT BUBBLE -> BOOKING CARD ---------------- */
+  const bojhBubbles = [
+    {
+      msg: "“Thimi Chowk samma 3 carton lagidinu.”",
+      vehicle: "Mini Van · 2T",
+      fare: "NPR 950",
+      drop: "Thimi Chowk",
+      items: "3 cartons",
+      ne: "नेपाली अपडेट: तपाईंको चालक बाटोमा हुनुहुन्छ।"
+    },
+    {
+      msg: "“Kalanki bata Patan 12 bora cement pathaunu parne.”",
+      vehicle: "Pickup Truck · 4T",
+      fare: "NPR 1,650",
+      drop: "Patan (from Kalanki)",
+      items: "12 sacks cement",
+      ne: "नेपाली अपडेट: कलंकीबाट पाटनको लागि चालक तोकियो।"
+    },
+    {
+      msg: "“Koteshwor hardware pasal ma 5 bundle pipe puryaunu.”",
+      vehicle: "Flatbed Mini-Truck · 6T",
+      fare: "NPR 2,100",
+      drop: "Koteshwor Hardware",
+      items: "5 bundles pipe",
+      ne: "नेपाली अपडेट: मिनी-ट्रक कोटेश्वरतर्फ आउँदैछ।"
+    }
+  ];
+
+  const bubbleBtns = [...document.querySelectorAll("[data-bojh-bubble]")];
+  const bubbleMsg = document.getElementById("bojh-bubble-msg");
+  const cardVehicle = document.getElementById("bojh-card-vehicle");
+  const cardFare = document.getElementById("bojh-card-fare");
+  const cardDrop = document.getElementById("bojh-card-drop");
+  const cardItems = document.getElementById("bojh-card-items");
+  const cardNe = document.getElementById("bojh-card-ne");
+
+  bubbleBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const item = bojhBubbles[Number(btn.dataset.bojhBubble)];
+      if (!item) return;
+      bubbleBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle("is-active", active);
+        b.setAttribute("aria-pressed", String(active));
+      });
+      if (bubbleMsg) bubbleMsg.textContent = item.msg;
+      if (cardVehicle) cardVehicle.textContent = item.vehicle;
+      if (cardFare) cardFare.textContent = item.fare;
+      if (cardDrop) cardDrop.textContent = item.drop;
+      if (cardItems) cardItems.textContent = item.items;
+      if (cardNe) cardNe.textContent = item.ne;
+    });
+  });
+
+  /* ---------------- PHOENIX LIVE 3-NODE RECOVERY LOOP ---------------- */
+  const phoenixBox = document.getElementById("phoenix-live-box");
+  const phoenixCaption = document.getElementById("phoenix-live-caption");
+  const phoenixReplayBtn = document.getElementById("phoenix-replay-btn");
+  const phoenixStepEls = [
+    document.getElementById("phoenix-step-0"),
+    document.getElementById("phoenix-step-1"),
+    document.getElementById("phoenix-step-2")
+  ];
+
+  if (phoenixBox) {
+    const phases = [
+      { key: "healthy", caption: "All nodes healthy · serving checkout", step: -1, ms: 2400 },
+      { key: "failed", caption: "payment-1 failed · heartbeat lost (503)", step: 0, ms: 2200 },
+      { key: "rerouting", caption: "Circuit open · traffic rerouted to payment-2", step: 1, ms: 2400 },
+      { key: "recovered", caption: "payment-1 restarted · back to green", step: 2, ms: 2400 }
+    ];
+    let phaseIdx = 0;
+    let loopTimer = null;
+
+    const renderPhase = (idx) => {
+      const p = phases[idx];
+      phoenixBox.dataset.phase = p.key;
+      if (phoenixCaption) phoenixCaption.textContent = p.caption;
+      phoenixStepEls.forEach((el, i) => {
+        el?.classList.toggle("is-active-step", i === p.step);
+      });
+    };
+
+    const scheduleNext = () => {
+      window.clearTimeout(loopTimer);
+      loopTimer = window.setTimeout(() => {
+        phaseIdx = (phaseIdx + 1) % phases.length;
+        renderPhase(phaseIdx);
+        scheduleNext();
+      }, phases[phaseIdx].ms);
+    };
+
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    renderPhase(0);
+    if (!reduceMotion) scheduleNext();
+
+    phoenixReplayBtn?.addEventListener("click", () => {
+      phaseIdx = 1;
+      renderPhase(phaseIdx);
+      scheduleNext();
+      announce("Replaying Phoenix failover sequence");
+    });
+  }
+
   /* ---------------- COPY BUTTONS ---------------- */
   document.querySelectorAll("[data-copy]").forEach((btn) => {
     const original = btn.textContent;

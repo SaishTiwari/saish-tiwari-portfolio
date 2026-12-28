@@ -116,24 +116,48 @@
       </figure>
     </section>
 
-    <!-- 2. PROOF STRIP -->
-    <section class="proof-strip" aria-label="Career highlights">
-      <div class="shell proof-grid">
-        <a class="proof-item" href="#experience">
-          <strong>2+ years</strong>
-          <span>Shipped 3 client apps at CoreDreams</span>
+    <!-- 2. EDITORIAL BENTO HIGHLIGHTS -->
+    <section class="shell bento-section" aria-label="Career highlights">
+      <div class="bento-grid" data-reveal>
+        <a class="bento-tile bento-span-5 bento-navy" href="#experience">
+          <span class="bento-kicker">CoreDreams Innovation</span>
+          <strong>2+ years · 3 shipped client apps</strong>
+          <p>Client-facing delivery &amp; SwiftUI engineering for Connect Smart Drive, SLYYK, and Amheer across Australia, France, and the UK.</p>
         </a>
-        <a class="proof-item" href="#certification">
-          <strong>AWS Certified</strong>
-          <span>Solutions Architect — Associate</span>
-        </a>
-        <a class="proof-item" href="https://central.sonatype.com/artifact/io.github.saishtiwari/phoenix-core" target="_blank" rel="noopener">
+        <a class="bento-tile bento-span-4" href="#phoenix">
+          <span class="bento-kicker">Open Source · Java 21</span>
           <strong>Phoenix on Maven Central</strong>
-          <span>Published Java 21 library</span>
+          <p>Self-healing framework backed by 1,057 passing JUnit tests and GitHub Actions CI.</p>
         </a>
-        <a class="proof-item" href="#leadership">
-          <strong>Code for Good</strong>
-          <span>1st-place hackathon winner</span>
+        <a class="bento-tile bento-span-3 bento-tint" href="#certification">
+          <span class="bento-kicker">Cloud Certification</span>
+          <strong>AWS Solutions Architect</strong>
+          <p>Associate · Verified Jun 2025 – Jun 2028.</p>
+        </a>
+        <a class="bento-tile bento-span-4" href="#leadership">
+          <span class="bento-kicker">Award</span>
+          <strong>Code for Good · 1st Place</strong>
+          <p>Hackathon winner for a sustainability-focused engineering build.</p>
+        </a>
+        <a class="bento-tile bento-span-8 bento-stack" href="#about">
+          <div class="bento-stack-head">
+            <span class="bento-kicker">Core stack</span>
+            <span class="bento-link-cue">Full skills →</span>
+          </div>
+          <div class="bento-pills" aria-label="Core technologies">
+            <span>Java</span>
+            <span>Swift &amp; SwiftUI</span>
+            <span>TypeScript</span>
+            <span>Python</span>
+            <span>Spring Boot</span>
+            <span>Node.js</span>
+            <span>React</span>
+            <span>PostgreSQL</span>
+            <span>MongoDB</span>
+            <span>AWS</span>
+            <span>Docker</span>
+            <span>GitHub Actions</span>
+          </div>
         </a>
       </div>
     </section>
@@ -286,6 +310,43 @@
             </div>
           </div>
 
+          <!-- BOJH INTERACTIVE CHAT BUBBLE -> BOOKING CARD -->
+          <div class="bojh-bubble-strip" aria-label="Romanized Nepali message to structured booking card">
+            <div class="bojh-bubble-top">
+              <div>
+                <span class="bento-kicker">Bilingual AI booking flow</span>
+                <h4>Romanized Nepali message → instant booking card</h4>
+              </div>
+              <div class="bojh-sample-tabs" role="group" aria-label="Choose a sample Kathmandu delivery message">
+                <button type="button" class="app-chip is-active" data-bojh-bubble="0" aria-pressed="true">Thimi · Cartons</button>
+                <button type="button" class="app-chip" data-bojh-bubble="1" aria-pressed="false">Patan · Cement</button>
+                <button type="button" class="app-chip" data-bojh-bubble="2" aria-pressed="false">Koteshwor · Pipes</button>
+              </div>
+            </div>
+
+            <div class="bojh-transform-row">
+              <div class="chat-bubble-card">
+                <span class="chat-sender">Shopkeeper message · Romanized Nepali</span>
+                <p class="chat-bubble-text" id="bojh-bubble-msg">“Thimi Chowk samma 3 carton lagidinu.”</p>
+                <span class="chat-meta">Parsed via GPT-4o-mini REST endpoint (recorded example)</span>
+              </div>
+
+              <div class="transform-arrow" aria-hidden="true">→</div>
+
+              <div class="booking-result-card" aria-live="polite">
+                <div class="booking-result-head">
+                  <strong id="bojh-card-vehicle">Mini Van · 2T</strong>
+                  <span class="fare-pill" id="bojh-card-fare">NPR 950</span>
+                </div>
+                <dl class="booking-kv">
+                  <div><dt>Drop-off</dt><dd id="bojh-card-drop">Thimi Chowk</dd></div>
+                  <div><dt>Cargo</dt><dd id="bojh-card-items">3 cartons</dd></div>
+                </dl>
+                <p class="booking-ne-note" lang="ne" id="bojh-card-ne">नेपाली अपडेट: तपाईंको चालक बाटोमा हुनुहुन्छ।</p>
+              </div>
+            </div>
+          </div>
+
           <details class="case-study">
             <summary>
               <span>Read case study</span>
@@ -332,25 +393,54 @@
         <article class="project-card project-featured" id="phoenix" data-reveal>
           <div class="project-main project-main-reversed">
             <div class="project-visual-col">
-              <div class="phoenix-stage" aria-label="Phoenix recovery pipeline">
+              <div class="phoenix-stage" aria-label="Phoenix live self-healing visual">
                 <div class="phoenix-stage-top">
                   <strong>phoenix-core</strong>
                   <span>Java 21 · Maven Central · v1.0.1</span>
                 </div>
+
+                <!-- LIVE 3-NODE SERVICE RECOVERY VISUAL -->
+                <div class="phoenix-live-box" id="phoenix-live-box" data-phase="healthy">
+                  <div class="phoenix-live-head">
+                    <span class="phoenix-live-caption" id="phoenix-live-caption">All nodes healthy · serving checkout</span>
+                    <button type="button" class="phoenix-replay-btn" id="phoenix-replay-btn">Replay failover</button>
+                  </div>
+                  <div class="phoenix-nodes-row" aria-hidden="true">
+                    <div class="svc-node is-gateway">
+                      <span class="svc-dot"></span>
+                      <small>gateway</small>
+                    </div>
+                    <div class="svc-paths">
+                      <div class="svc-link svc-link-primary"></div>
+                      <div class="svc-link svc-link-backup"></div>
+                    </div>
+                    <div class="svc-targets">
+                      <div class="svc-node svc-primary" id="svc-node-primary">
+                        <span class="svc-dot"></span>
+                        <small>payment-1</small>
+                      </div>
+                      <div class="svc-node svc-backup" id="svc-node-backup">
+                        <span class="svc-dot"></span>
+                        <small>payment-2</small>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
                 <div class="phoenix-pipeline">
-                  <div class="pipe-node">
+                  <div class="pipe-node" id="phoenix-step-0">
                     <span class="pipe-index">01</span>
                     <strong>Detect</strong>
                     <small>Heartbeat + health checks</small>
                   </div>
                   <div class="pipe-arrow" aria-hidden="true">→</div>
-                  <div class="pipe-node">
+                  <div class="pipe-node" id="phoenix-step-1">
                     <span class="pipe-index">02</span>
                     <strong>Classify</strong>
                     <small>Failure vs. brief delay</small>
                   </div>
                   <div class="pipe-arrow" aria-hidden="true">→</div>
-                  <div class="pipe-node">
+                  <div class="pipe-node" id="phoenix-step-2">
                     <span class="pipe-index">03</span>
                     <strong>Recover</strong>
                     <small>Restart, isolate, or reroute</small>

@@ -1949,14 +1949,66 @@ button, a, summary {
   color: var(--muted);
 }
 
-/* ---------------- COURSEWORK & REPORTS ACCORDION ---------------- */
-.coursework-panel {
-  margin-top: 24px;
+/* ---------------- EDUCATION & COLLEGE PROJECTS ---------------- */
+.education-shell {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  padding: 24px;
   box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.education-degree-band {
+  padding: 24px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-subtle);
+}
+
+.education-degree-copy h3 {
+  font-size: clamp(1.35rem, 2.4vw, 1.65rem);
+  margin-bottom: 6px;
+}
+.education-degree-copy .about-sub {
+  margin-bottom: 8px;
+}
+.education-degree-copy .about-detail {
+  max-width: 66ch;
+}
+
+.education-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.edu-fact {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.edu-fact strong {
+  font-family: var(--heading);
+  font-size: 1.5rem;
+  line-height: 1.1;
+  color: var(--ink);
+  letter-spacing: -0.03em;
+}
+.edu-fact span {
+  font-size: 0.8125rem;
+  color: var(--muted);
+  line-height: 1.35;
+}
+
+.coursework-subsection {
+  padding: 24px;
 }
 
 .coursework-panel-head {
@@ -1965,20 +2017,18 @@ button, a, summary {
   justify-content: space-between;
   align-items: flex-end;
   gap: 12px 24px;
-  padding-bottom: 18px;
+  padding-bottom: 16px;
   margin-bottom: 16px;
   border-bottom: 1px solid var(--line);
 }
-.coursework-panel-head h3 {
-  font-size: 0.8125rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--muted);
-  margin-bottom: 6px;
+.coursework-panel-head h4 {
+  font-size: 1.0625rem;
+  color: var(--ink);
+  margin-bottom: 4px;
 }
 .coursework-panel-head p {
   font-size: 0.9375rem;
-  color: var(--body);
+  color: var(--muted);
   max-width: 64ch;
 }
 .coursework-count {
@@ -1986,6 +2036,17 @@ button, a, summary {
   font-size: 0.78rem;
   color: var(--muted);
   white-space: nowrap;
+}
+
+@media (min-width: 768px) {
+  .education-degree-band {
+    grid-template-columns: minmax(0, 1.45fr) minmax(260px, 0.85fr);
+    gap: 28px;
+    padding: 28px 32px;
+  }
+  .coursework-subsection {
+    padding: 28px 32px 32px;
+  }
 }
 
 .course-accordion-list {

@@ -448,31 +448,23 @@ button, a, summary {
 
 .hero-portrait-col {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 10px;
+  align-items: center;
+  justify-content: flex-start;
 }
 
-.hero-portrait-frame {
-  width: clamp(176px, 44vw, 224px);
-  padding: 7px;
-  border-radius: 120px 120px 22px 22px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  box-shadow: var(--shadow-sm);
-}
-
-.hero-portrait-frame img {
-  width: 100%;
+.hero-portrait {
+  display: block;
+  width: clamp(160px, 38vw, 206px);
+  height: clamp(160px, 38vw, 206px);
   aspect-ratio: 1 / 1;
   object-fit: cover;
-  object-position: center 20%;
-  border-radius: 112px 112px 16px 16px;
+  object-position: center 22%;
+  border-radius: 50%;
+  box-shadow: 0 10px 28px rgba(13, 27, 42, 0.08);
 }
 
-.hero-portrait-col figcaption {
-  font-size: 0.8125rem;
-  color: var(--muted);
+:root[data-theme="dark"] .hero-portrait {
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
 }
 
 .availability {
@@ -3185,7 +3177,7 @@ button, a, summary {
     padding-block: 68px 64px;
   }
   .hero-portrait-col {
-    align-items: center;
+    justify-content: center;
   }
 }
 

@@ -50,60 +50,6 @@
   window.addEventListener("resize", updateProgress, { passive: true });
   updateProgress();
 
-  /* ---------------- MY CAREER IN A NUTSHELL (MINIMAL PORTRAIT CAROUSEL) ---------------- */
-  const ncViewport = document.getElementById("nc-viewport");
-  const ncTrack = document.getElementById("nc-track");
-  const ncPrev = document.getElementById("nc-prev");
-  const ncNext = document.getElementById("nc-next");
-  const ncDots = [...document.querySelectorAll("[data-nc-dot]")];
-
-  if (ncTrack && ncDots.length) {
-    const totalSlides = ncDots.length;
-    let ncIdx = 0;
-    let startX = 0;
-    let dragging = false;
-
-    const showNcSlide = (idx) => {
-      ncIdx = Math.max(0, Math.min(totalSlides - 1, idx));
-      ncTrack.style.transform = `translate3d(-${ncIdx * 100}%, 0, 0)`;
-      if (ncPrev) ncPrev.disabled = ncIdx === 0;
-      if (ncNext) ncNext.disabled = ncIdx === totalSlides - 1;
-      ncDots.forEach((dot, i) => {
-        dot.setAttribute("aria-selected", String(i === ncIdx));
-      });
-    };
-
-    ncPrev?.addEventListener("click", () => showNcSlide(ncIdx - 1));
-    ncNext?.addEventListener("click", () => showNcSlide(ncIdx + 1));
-    ncDots.forEach((dot) => {
-      dot.addEventListener("click", () => showNcSlide(Number(dot.dataset.ncDot)));
-    });
-
-    ncViewport?.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowLeft") { e.preventDefault(); showNcSlide(ncIdx - 1); }
-      else if (e.key === "ArrowRight") { e.preventDefault(); showNcSlide(ncIdx + 1); }
-    });
-
-    ncViewport?.addEventListener("pointerdown", (e) => {
-      if (e.target.closest("a, button")) return;
-      dragging = true;
-      startX = e.clientX;
-    });
-    ncViewport?.addEventListener("pointerup", (e) => {
-      if (!dragging) return;
-      dragging = false;
-      const dx = e.clientX - startX;
-      if (Math.abs(dx) > 44) {
-        showNcSlide(dx > 0 ? ncIdx - 1 : ncIdx + 1);
-      }
-    });
-    ncViewport?.addEventListener("pointercancel", () => {
-      dragging = false;
-    });
-
-    showNcSlide(0);
-  }
-
   /* ---------------- HERO CLIENT APP SWITCHER ---------------- */
   const clientApps = {
     csd: {

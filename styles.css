@@ -1968,6 +1968,16 @@ button, a, summary {
   white-space: nowrap;
 }
 
+.coursework-list {
+  margin-top: 12px;
+  font-size: 0.875rem;
+  line-height: 1.58;
+  color: var(--muted);
+}
+.coursework-list strong {
+  color: var(--ink);
+}
+
 .skills-panel-head {
   padding-bottom: 16px;
   margin-bottom: 16px;

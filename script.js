@@ -50,23 +50,29 @@
   window.addEventListener("resize", updateProgress, { passive: true });
   updateProgress();
 
-  /* ---------------- 30-SECOND SWIPEABLE PROFILE REEL ---------------- */
+  /* ---------------- 30-SECOND INTERACTIVE PROFILE DECK ---------------- */
   const reelShell = document.querySelector(".reel-shell");
   const reelViewport = document.getElementById("reel-viewport");
-  const reelTrack = document.getElementById("reel-track");
+  const reelDeck = document.getElementById("reel-deck");
+  const reelCards = [...document.querySelectorAll(".reel-card")];
   const reelSegs = [...document.querySelectorAll(".reel-seg")];
+  const reelJumpTabs = [...document.querySelectorAll("[data-reel-jump]")];
   const reelPrev = document.getElementById("reel-prev");
   const reelNext = document.getElementById("reel-next");
+  const reelPeekNext = document.getElementById("reel-peek-next");
+  const reelPeekTitle = document.getElementById("reel-peek-title");
   const reelCounter = document.getElementById("reel-counter");
   const reelPlayBtn = document.getElementById("reel-play-btn");
   const reelPlayLabel = document.getElementById("reel-play-label");
 
-  if (reelTrack && reelSegs.length) {
-    const totalCards = reelSegs.length;
+  if (reelDeck && reelCards.length) {
+    const peekNames = ["Client Apps", "Break Phoenix", "Try Bojh AI", "Proof & Certs", "Role Fit"];
+    const totalCards = reelCards.length;
     let reelIdx = 0;
     let isPlaying = false;
     let reelTimer = null;
     let dragStartX = 0;
+    let dragDeltaX = 0;
     let isDragging = false;
 
     const restartFillAnimation = () => {
@@ -78,12 +84,19 @@
 
     const goToCard = (nextIdx, keepPlaying = isPlaying) => {
       reelIdx = (nextIdx + totalCards) % totalCards;
-      reelTrack.style.transform = `translate3d(-${reelIdx * 100}%, 0, 0)`;
+      reelCards.forEach((card, i) => {
+        card.classList.toggle("is-current", i === reelIdx);
+        card.style.transform = "";
+      });
       if (reelCounter) reelCounter.textContent = `${reelIdx + 1} / ${totalCards}`;
+      if (reelPeekTitle) reelPeekTitle.textContent = peekNames[(reelIdx + 1) % totalCards];
       reelSegs.forEach((seg, i) => {
         seg.classList.toggle("is-active", i === reelIdx);
         seg.classList.toggle("is-done", i < reelIdx);
         seg.setAttribute("aria-selected", String(i === reelIdx));
+      });
+      reelJumpTabs.forEach((tab, i) => {
+        tab.classList.toggle("is-active", i === reelIdx);
       });
       if (keepPlaying) {
         restartFillAnimation();
@@ -96,7 +109,7 @@
       isPlaying = active;
       window.clearTimeout(reelTimer);
       reelPlayBtn?.setAttribute("aria-pressed", String(active));
-      if (reelPlayLabel) reelPlayLabel.textContent = active ? "Pause tour" : "Play 30s tour";
+      if (reelPlayLabel) reelPlayLabel.textContent = active ? "Pause tour" : "Auto-play (30s)";
       if (active) {
         restartFillAnimation();
         reelTimer = window.setTimeout(() => goToCard(reelIdx + 1, true), 6000);
@@ -106,50 +119,187 @@
       }
     };
 
-    reelPrev?.addEventListener("click", () => {
-      setPlaying(false);
-      goToCard(reelIdx - 1, false);
-    });
-    reelNext?.addEventListener("click", () => {
-      setPlaying(false);
-      goToCard(reelIdx + 1, false);
-    });
-    reelSegs.forEach((seg) => {
-      seg.addEventListener("click", () => {
-        setPlaying(false);
-        goToCard(Number(seg.dataset.reelIdx), false);
-      });
-    });
+    reelPrev?.addEventListener("click", () => { setPlaying(false); goToCard(reelIdx - 1, false); });
+    reelNext?.addEventListener("click", () => { setPlaying(false); goToCard(reelIdx + 1, false); });
+    reelPeekNext?.addEventListener("click", () => { setPlaying(false); goToCard(reelIdx + 1, false); });
+    reelSegs.forEach((seg) => seg.addEventListener("click", () => { setPlaying(false); goToCard(Number(seg.dataset.reelIdx), false); }));
+    reelJumpTabs.forEach((tab) => tab.addEventListener("click", () => { setPlaying(false); goToCard(Number(tab.dataset.reelJump), false); }));
     reelPlayBtn?.addEventListener("click", () => setPlaying(!isPlaying));
 
     reelViewport?.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowLeft") {
-        e.preventDefault();
-        setPlaying(false);
-        goToCard(reelIdx - 1, false);
-      } else if (e.key === "ArrowRight") {
-        e.preventDefault();
-        setPlaying(false);
-        goToCard(reelIdx + 1, false);
-      }
+      if (e.key === "ArrowLeft") { e.preventDefault(); setPlaying(false); goToCard(reelIdx - 1, false); }
+      else if (e.key === "ArrowRight") { e.preventDefault(); setPlaying(false); goToCard(reelIdx + 1, false); }
     });
 
-    reelViewport?.addEventListener("pointerdown", (e) => {
+    /* Tactile drag-follow + tilt physics */
+    reelDeck.addEventListener("pointerdown", (e) => {
       if (e.target.closest("a, button")) return;
       isDragging = true;
       dragStartX = e.clientX;
+      dragDeltaX = 0;
     });
-    reelViewport?.addEventListener("pointerup", (e) => {
+    reelDeck.addEventListener("pointermove", (e) => {
       if (!isDragging) return;
-      isDragging = false;
-      const dx = e.clientX - dragStartX;
-      if (Math.abs(dx) > 44) {
-        setPlaying(false);
-        goToCard(dx > 0 ? reelIdx - 1 : reelIdx + 1, false);
+      dragDeltaX = e.clientX - dragStartX;
+      const activeCard = reelCards[reelIdx];
+      if (activeCard) {
+        const clamped = Math.max(-140, Math.min(140, dragDeltaX));
+        activeCard.style.transform = `translateX(${clamped * 0.65}px) rotate(${clamped * 0.02}deg)`;
       }
     });
-    reelViewport?.addEventListener("pointercancel", () => {
+    const finishDrag = () => {
+      if (!isDragging) return;
       isDragging = false;
+      const activeCard = reelCards[reelIdx];
+      if (activeCard) activeCard.style.transform = "";
+      if (Math.abs(dragDeltaX) > 48) {
+        setPlaying(false);
+        goToCard(dragDeltaX > 0 ? reelIdx - 1 : reelIdx + 1, false);
+      }
+    };
+    reelDeck.addEventListener("pointerup", finishDrag);
+    reelDeck.addEventListener("pointercancel", finishDrag);
+    reelDeck.addEventListener("pointerleave", finishDrag);
+
+    /* Card 1 interactive app switcher */
+    const reelAppData = {
+      csd: {
+        img: "assets/csd-profile.jpg",
+        alt: "Connect Smart Drive app preview",
+        desc: "<strong>Connect Smart Drive:</strong> Owned client discovery, SwiftUI driver &amp; fleet flows, and TestFlight-to-App Store releases across a 15-member team."
+      },
+      slyyk: {
+        img: "assets/slyyk-vehicle.webp",
+        alt: "SLYYK Australia ride booking app preview",
+        desc: "<strong>SLYYK (Australia):</strong> Coordinated Jira sprints with engineering &amp; QA, shipped Swift booking &amp; Stripe payment flows, and managed App Store rollouts."
+      },
+      amheer: {
+        img: "assets/amheer-map.webp",
+        alt: "Amheer chauffeur map reservation preview",
+        desc: "<strong>Amheer (France &amp; UK):</strong> Led stakeholder reviews, Swift booking map &amp; Firebase Crashlytics updates, and TestFlight QA cycles through launch."
+      }
+    };
+    const reelAppBtns = [...document.querySelectorAll("[data-reel-app]")];
+    const reelAppImg = document.getElementById("reel-app-img");
+    const reelAppDesc = document.getElementById("reel-app-desc");
+    reelAppBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        setPlaying(false);
+        const item = reelAppData[btn.dataset.reelApp];
+        if (!item) return;
+        reelAppBtns.forEach((b) => { b.classList.toggle("is-active", b === btn); b.setAttribute("aria-pressed", String(b === btn)); });
+        if (reelAppImg) { reelAppImg.src = item.img; reelAppImg.alt = item.alt; }
+        if (reelAppDesc) reelAppDesc.innerHTML = item.desc;
+      });
+    });
+
+    /* Card 2 interactive Break-Phoenix mini simulator */
+    const reelSimBox = document.getElementById("reel-phoenix-sim");
+    const reelSimBadge = document.getElementById("reel-sim-badge");
+    const reelSimLog = document.getElementById("reel-sim-log");
+    const reelSimBtns = [...document.querySelectorAll("[data-reel-sim]")];
+    const reelSimStates = {
+      healthy: { badge: "200 OK · 38 ms", log: "[ok] heartbeats steady · circuit CLOSED" },
+      slow: { badge: "1,420 ms · slow", log: "[classified] transient delay · restart suppressed; backoff active" },
+      crash: { badge: "503 · rerouted", log: "[healed] circuit OPEN · traffic rerouted to payment-2; restart queued" }
+    };
+    reelSimBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        setPlaying(false);
+        const key = btn.dataset.reelSim;
+        const cfg = reelSimStates[key];
+        if (!cfg || !reelSimBox) return;
+        reelSimBox.dataset.state = key;
+        reelSimBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
+        if (reelSimBadge) reelSimBadge.textContent = cfg.badge;
+        if (reelSimLog) reelSimLog.textContent = cfg.log;
+      });
+    });
+
+    /* Card 3 interactive Bojh Nepali tap-to-book */
+    const reelBojhData = [
+      { msg: "“Thimi Chowk samma 3 carton lagidinu.”", veh: "Mini Van · 2T", fare: "NPR 950", meta: "Drop-off: Thimi Chowk · Cargo: 3 cartons", ne: "तपाईंको चालक बाटोमा हुनुहुन्छ।" },
+      { msg: "“Kalanki bata Patan 12 bora cement pathaunu parne.”", veh: "Pickup Truck · 4T", fare: "NPR 1,650", meta: "Route: Kalanki → Patan · Cargo: 12 sacks cement", ne: "कलंकीबाट पाटनको लागि चालक तोकियो।" },
+      { msg: "“Koteshwor hardware pasal ma 5 bundle pipe puryaunu.”", veh: "Flatbed Mini-Truck · 6T", fare: "NPR 2,100", meta: "Drop-off: Koteshwor Hardware · Cargo: 5 bundles pipe", ne: "मिनी-ट्रक कोटेश्वरतर्फ आउँदैछ।" }
+    ];
+    const reelBojhBtns = [...document.querySelectorAll("[data-reel-bojh]")];
+    const rBojhMsg = document.getElementById("reel-bojh-msg");
+    const rBojhVeh = document.getElementById("reel-bojh-veh");
+    const rBojhFare = document.getElementById("reel-bojh-fare");
+    const rBojhMeta = document.getElementById("reel-bojh-meta");
+    const rBojhNe = document.getElementById("reel-bojh-ne");
+    reelBojhBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        setPlaying(false);
+        const d = reelBojhData[Number(btn.dataset.reelBojh)];
+        if (!d) return;
+        reelBojhBtns.forEach((b) => { b.classList.toggle("is-active", b === btn); b.setAttribute("aria-pressed", String(b === btn)); });
+        if (rBojhMsg) rBojhMsg.textContent = d.msg;
+        if (rBojhVeh) rBojhVeh.textContent = d.veh;
+        if (rBojhFare) rBojhFare.textContent = d.fare;
+        if (rBojhMeta) rBojhMeta.textContent = d.meta;
+        if (rBojhNe) rBojhNe.textContent = d.ne;
+      });
+    });
+
+    /* Card 4 interactive Credentials lens */
+    const reelCredData = {
+      aws: {
+        badge: "Amazon Web Services · Verified",
+        title: "AWS Solutions Architect — Associate",
+        sub: "Issued Jun 2025 · Valid through Jun 2028 · Credential ID: 92619079…50b2",
+        tags: ["VPC & Networking", "IAM & Security", "Docker & CI/CD", "PostgreSQL"]
+      },
+      hack: {
+        badge: "1st Place Winner · Leadership",
+        title: "Code for Good Hackathon + Club President",
+        sub: "Won 1st place for a sustainability engineering build; led hackathons and coding events as Computer & Robotics Club President.",
+        tags: ["1st Place Build", "Rapid Prototyping", "Team Leadership", "Public Demos"]
+      },
+      stack: {
+        badge: "End-to-End Engineering",
+        title: "Mobile, Backend, Cloud & AI Integration",
+        sub: "Daily fluency across commercial iOS delivery, Java/Node APIs, relational/NoSQL databases, and LLM-powered workflows.",
+        tags: ["Java 21 & Spring Boot", "SwiftUI & MVVM", "Node.js & React", "PostgreSQL & MongoDB", "OpenAI API"]
+      }
+    };
+    const reelCredBtns = [...document.querySelectorAll("[data-reel-cred]")];
+    const rCredBadge = document.getElementById("reel-cred-badge");
+    const rCredTitle = document.getElementById("reel-cred-title");
+    const rCredSub = document.getElementById("reel-cred-sub");
+    const rCredTags = document.getElementById("reel-cred-tags");
+    reelCredBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        setPlaying(false);
+        const d = reelCredData[btn.dataset.reelCred];
+        if (!d) return;
+        reelCredBtns.forEach((b) => { b.classList.toggle("is-active", b === btn); b.setAttribute("aria-pressed", String(b === btn)); });
+        if (rCredBadge) rCredBadge.textContent = d.badge;
+        if (rCredTitle) rCredTitle.textContent = d.title;
+        if (rCredSub) rCredSub.textContent = d.sub;
+        if (rCredTags) {
+          rCredTags.replaceChildren(...d.tags.map((t) => { const s = document.createElement("span"); s.textContent = t; return s; }));
+        }
+      });
+    });
+
+    /* Card 5 interactive Role-Fit Matcher */
+    const reelRolePitches = {
+      swe: "End-to-end builder across React, Spring Boot, Node.js, PostgreSQL, SwiftUI, Docker & CI/CD — comfortable owning features from database to UI.",
+      fde: "2+ years sitting directly with international clients in Australia, France & UK to scope messy workflows, ship production code, and drive adoption.",
+      backend: "Authored Phoenix (Java 21, Maven Central, 1,057 JUnit tests) plus Node.js/Express, Spring Boot, Socket.IO, MongoDB & PostgreSQL backends.",
+      ios: "Shipped 3 commercial Swift/SwiftUI (MVVM) chauffeur apps with maps, Stripe payments, Firebase Auth/Crashlytics, and TestFlight-to-App Store releases."
+    };
+    const reelRoleBtns = [...document.querySelectorAll("[data-reel-role]")];
+    const rFitPitch = document.getElementById("reel-fit-pitch");
+    reelRoleBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        setPlaying(false);
+        const pitch = reelRolePitches[btn.dataset.reelRole];
+        if (!pitch) return;
+        reelRoleBtns.forEach((b) => { b.classList.toggle("is-active", b === btn); b.setAttribute("aria-pressed", String(b === btn)); });
+        if (rFitPitch) rFitPitch.textContent = pitch;
+      });
     });
 
     goToCard(0, false);

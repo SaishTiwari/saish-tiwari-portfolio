@@ -121,13 +121,13 @@
       <div class="reel-shell" data-reveal>
         <div class="reel-topbar">
           <div class="reel-title-group">
-            <span class="reel-pill">30-sec tour</span>
-            <h2 id="reel-heading">My profile in 5 swipeable cards</h2>
+            <span class="reel-pill">30-sec interactive tour</span>
+            <h2 id="reel-heading">Play with my profile in 5 cards</h2>
           </div>
           <div class="reel-controls">
             <button type="button" class="reel-play-btn" id="reel-play-btn" aria-pressed="false">
               <span class="play-dot" aria-hidden="true"></span>
-              <span id="reel-play-label">Play 30s tour</span>
+              <span id="reel-play-label">Auto-play (30s)</span>
             </button>
             <div class="reel-arrows">
               <button type="button" class="reel-nav-btn" id="reel-prev" aria-label="Previous card">
@@ -142,119 +142,158 @@
         </div>
 
         <!-- Story-style segmented progress bar -->
-        <div class="reel-progress" role="tablist" aria-label="Choose overview card">
-          <button type="button" class="reel-seg is-active" data-reel-idx="0" role="tab" aria-selected="true" aria-label="Card 1: Commercial apps"><span></span></button>
-          <button type="button" class="reel-seg" data-reel-idx="1" role="tab" aria-selected="false" aria-label="Card 2: Phoenix open source"><span></span></button>
-          <button type="button" class="reel-seg" data-reel-idx="2" role="tab" aria-selected="false" aria-label="Card 3: Bojh logistics app"><span></span></button>
-          <button type="button" class="reel-seg" data-reel-idx="3" role="tab" aria-selected="false" aria-label="Card 4: AWS and Hackathon"><span></span></button>
-          <button type="button" class="reel-seg" data-reel-idx="4" role="tab" aria-selected="false" aria-label="Card 5: Ready to hire"><span></span></button>
+        <div class="reel-progress" role="tablist" aria-label="Choose interactive highlight card">
+          <button type="button" class="reel-seg is-active" data-reel-idx="0" role="tab" aria-selected="true" aria-label="Card 1: Client apps"><span></span></button>
+          <button type="button" class="reel-seg" data-reel-idx="1" role="tab" aria-selected="false" aria-label="Card 2: Break Phoenix"><span></span></button>
+          <button type="button" class="reel-seg" data-reel-idx="2" role="tab" aria-selected="false" aria-label="Card 3: Try Bojh AI"><span></span></button>
+          <button type="button" class="reel-seg" data-reel-idx="3" role="tab" aria-selected="false" aria-label="Card 4: Credentials"><span></span></button>
+          <button type="button" class="reel-seg" data-reel-idx="4" role="tab" aria-selected="false" aria-label="Card 5: Role match"><span></span></button>
         </div>
 
-        <!-- Swipeable Viewport -->
-        <div class="reel-viewport" id="reel-viewport" tabindex="0" aria-roledescription="carousel" aria-label="30-second profile highlights">
-          <div class="reel-track" id="reel-track">
-            <!-- CARD 1: COREDREAMS -->
-            <article class="reel-card">
+        <!-- Stacked Deck Stage -->
+        <div class="reel-stage" id="reel-viewport" tabindex="0" aria-roledescription="carousel" aria-label="30-second interactive profile deck">
+          <div class="reel-deck" id="reel-deck">
+
+            <!-- CARD 1: INTERACTIVE CLIENT APP SWITCHER -->
+            <article class="reel-card is-current" data-card-index="0">
               <div class="reel-visual reel-visual-apps">
-                <div class="mini-app-fan">
-                  <img src="assets/csd-profile.jpg" alt="Connect Smart Drive app screen" width="180" height="390" loading="lazy" decoding="async">
-                  <img src="assets/slyyk-vehicle.webp" alt="SLYYK app screen" width="180" height="390" loading="lazy" decoding="async">
-                  <img src="assets/amheer-vehicle.webp" alt="Amheer app screen" width="180" height="390" loading="lazy" decoding="async">
-                </div>
-                <span class="reel-visual-tag">Australia · France · UK</span>
-              </div>
-              <div class="reel-copy">
-                <span class="reel-card-kicker">01 · Client Delivery</span>
-                <h3>2+ years shipping commercial iOS apps</h3>
-                <p>Partnered directly with international clients at CoreDreams Innovation to ship Connect Smart Drive, SLYYK, and Amheer — from discovery calls and Jira sprints to SwiftUI features and App Store releases.</p>
-                <div class="reel-card-foot">
-                  <a class="reel-cta" href="#experience">Explore work experience →</a>
-                </div>
-              </div>
-            </article>
-
-            <!-- CARD 2: PHOENIX -->
-            <article class="reel-card">
-              <div class="reel-visual reel-visual-navy">
-                <div class="reel-artifact-card">
-                  <span class="reel-artifact-kicker">Maven Central · v1.0.1</span>
-                  <code>io.github.saishtiwari:phoenix-core</code>
-                  <div class="reel-mini-metrics">
-                    <div><strong>1,057</strong><span>JUnit tests</span></div>
-                    <div><strong>Java 21</strong><span>Spring Boot</span></div>
-                    <div><strong>CI/CD</strong><span>GitHub Actions</span></div>
+                <div class="reel-phone-wrap">
+                  <div class="reel-phone-bezel">
+                    <img id="reel-app-img" src="assets/csd-profile.jpg" alt="Connect Smart Drive app preview" width="220" height="476" decoding="async">
+                  </div>
+                  <div class="reel-market-pills" role="group" aria-label="Switch client market">
+                    <button type="button" class="reel-mini-chip is-active" data-reel-app="csd" aria-pressed="true">Fleet · EU/UK</button>
+                    <button type="button" class="reel-mini-chip" data-reel-app="slyyk" aria-pressed="false">SLYYK · AU</button>
+                    <button type="button" class="reel-mini-chip" data-reel-app="amheer" aria-pressed="false">Amheer · FR</button>
                   </div>
                 </div>
               </div>
               <div class="reel-copy">
-                <span class="reel-card-kicker">02 · Distributed Systems</span>
-                <h3>Published a self-healing Java library</h3>
-                <p>Built Phoenix for my final-year capstone to distinguish transient slowdowns from real outages before applying circuit breakers, restarts, or traffic rerouting — verified with 1,057 automated tests.</p>
+                <span class="reel-card-kicker">01 · Shipped Commercial Apps</span>
+                <h3>2+ years shipping real apps for 3 international markets</h3>
+                <p id="reel-app-desc"><strong>Connect Smart Drive:</strong> Owned client discovery, SwiftUI driver &amp; fleet flows, and TestFlight-to-App Store releases across a 15-member team.</p>
+                <div class="reel-pipeline-mini" aria-label="Delivery workflow">
+                  <span>Discovery</span><i>→</i><span>Jira</span><i>→</i><span>SwiftUI</span><i>→</i><span>TestFlight</span><i>→</i><span>App Store</span>
+                </div>
                 <div class="reel-card-foot">
-                  <a class="reel-cta" href="#phoenix">Watch live recovery visual →</a>
+                  <a class="reel-cta" href="#experience">See CoreDreams work ↓</a>
                 </div>
               </div>
             </article>
 
-            <!-- CARD 3: BOJH -->
-            <article class="reel-card">
-              <div class="reel-visual reel-visual-photo">
-                <img src="assets/bojh-live-ai.jpg" alt="Bojh Kathmandu delivery app with Nepali booking parser" width="1400" height="933" loading="lazy" decoding="async">
+            <!-- CARD 2: INTERACTIVE "BREAK PHOENIX" MINI SIMULATOR -->
+            <article class="reel-card" data-card-index="1">
+              <div class="reel-visual reel-visual-navy">
+                <div class="reel-sim-box" id="reel-phoenix-sim" data-state="healthy">
+                  <div class="reel-sim-head">
+                    <code>phoenix-core · v1.0.1</code>
+                    <span class="reel-sim-badge" id="reel-sim-badge">200 OK · 38 ms</span>
+                  </div>
+                  <div class="reel-sim-nodes" aria-hidden="true">
+                    <div class="rnode"><i></i><span>gateway</span></div>
+                    <div class="rwires">
+                      <span class="rwire rwire-1"></span>
+                      <span class="rwire rwire-2"></span>
+                    </div>
+                    <div class="rtargets">
+                      <div class="rnode rnode-p"><i></i><span>payment-1</span></div>
+                      <div class="rnode rnode-b"><i></i><span>payment-2</span></div>
+                    </div>
+                  </div>
+                  <div class="reel-sim-actions" role="group" aria-label="Test Phoenix failure recovery">
+                    <button type="button" class="reel-action-chip is-danger" data-reel-sim="crash">Crash payment-1</button>
+                    <button type="button" class="reel-action-chip" data-reel-sim="slow">Slowdown spike</button>
+                    <button type="button" class="reel-action-chip is-active" data-reel-sim="healthy">Reset</button>
+                  </div>
+                  <code class="reel-sim-log" id="reel-sim-log">[ok] heartbeats steady · circuit CLOSED</code>
+                </div>
               </div>
               <div class="reel-copy">
-                <span class="reel-card-kicker">03 · Full-Stack &amp; AI</span>
-                <h3>Built an on-demand freight app for Kathmandu</h3>
-                <p>Led backend engineering for Bojh (Node.js, MongoDB, Firebase, Socket.IO) and added GPT-4o-mini parsing to turn Romanized Nepali shopkeeper messages into structured truck bookings.</p>
+                <span class="reel-card-kicker">02 · Try It Live · Java 21</span>
+                <h3>Break my payment service &amp; watch Phoenix heal it</h3>
+                <p>Published to Maven Central with 1,057 JUnit tests. Tap <strong>Crash payment-1</strong> or <strong>Slowdown spike</strong> on the left to see how Phoenix avoids blind restarts and reroutes real outages.</p>
                 <div class="reel-card-foot">
-                  <a class="reel-cta" href="#bojh">Try the Nepali booking card →</a>
+                  <a class="reel-cta" href="#phoenix">Inspect Phoenix architecture ↓</a>
                 </div>
               </div>
             </article>
 
-            <!-- CARD 4: AWS + HACKATHON -->
-            <article class="reel-card">
+            <!-- CARD 3: INTERACTIVE BOJH NEPALI TAP-TO-BOOK -->
+            <article class="reel-card" data-card-index="2">
+              <div class="reel-visual reel-visual-bojh">
+                <div class="reel-chat-demo">
+                  <div class="reel-chat-choices" role="group" aria-label="Pick a Nepali delivery text">
+                    <button type="button" class="reel-mini-chip is-active" data-reel-bojh="0" aria-pressed="true">"Thimi 3 carton"</button>
+                    <button type="button" class="reel-mini-chip" data-reel-bojh="1" aria-pressed="false">"Patan 12 bora cement"</button>
+                    <button type="button" class="reel-mini-chip" data-reel-bojh="2" aria-pressed="false">"Koteshwor pipe"</button>
+                  </div>
+                  <div class="reel-chat-bubble" id="reel-bojh-msg">“Thimi Chowk samma 3 carton lagidinu.”</div>
+                  <div class="reel-receipt" aria-live="polite">
+                    <div class="reel-receipt-top">
+                      <strong id="reel-bojh-veh">Mini Van · 2T</strong>
+                      <span id="reel-bojh-fare">NPR 950</span>
+                    </div>
+                    <p id="reel-bojh-meta">Drop-off: Thimi Chowk · Cargo: 3 cartons</p>
+                    <p class="reel-receipt-ne" lang="ne" id="reel-bojh-ne">तपाईंको चालक बाटोमा हुनुहुन्छ।</p>
+                  </div>
+                </div>
+              </div>
+              <div class="reel-copy">
+                <span class="reel-card-kicker">03 · Try It Live · AI + Logistics</span>
+                <h3>Turn Romanized Nepali text into a truck booking</h3>
+                <p>For Bojh, I led the Node.js, MongoDB, Firebase &amp; Socket.IO backend and wired GPT-4o-mini so Kathmandu shopkeepers can type natural Nepali and get structured fares immediately.</p>
+                <div class="reel-card-foot">
+                  <a class="reel-cta" href="#bojh">See full Bojh build ↓</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- CARD 4: INTERACTIVE CREDENTIALS & STACK LENS -->
+            <article class="reel-card" data-card-index="3">
               <div class="reel-visual reel-visual-creds">
-                <div class="cred-mini-tile is-dark">
-                  <span class="cred-mini-tag">AWS Certified</span>
-                  <strong>Solutions Architect — Associate</strong>
-                  <small>Verified Jun 2025 – Jun 2028</small>
+                <div class="reel-cred-tabs" role="group" aria-label="Inspect credential highlight">
+                  <button type="button" class="reel-mini-chip is-active" data-reel-cred="aws" aria-pressed="true">AWS Certified</button>
+                  <button type="button" class="reel-mini-chip" data-reel-cred="hack" aria-pressed="false">Hackathon 1st</button>
+                  <button type="button" class="reel-mini-chip" data-reel-cred="stack" aria-pressed="false">Core Stack</button>
                 </div>
-                <div class="cred-mini-tile">
-                  <span class="cred-mini-tag">1st Place Winner</span>
-                  <strong>Code for Good Hackathon</strong>
-                  <small>President · Computer &amp; Robotics Club</small>
-                </div>
-              </div>
-              <div class="reel-copy">
-                <span class="reel-card-kicker">04 · Cloud &amp; Leadership</span>
-                <h3>AWS certified, hackathon winner &amp; full-stack</h3>
-                <p>Comfortable across cloud architecture, Spring Boot, React, Node.js, PostgreSQL, SwiftUI, and Docker — plus leading teams from college hackathons to 15-person commercial delivery squads.</p>
-                <div class="reel-card-foot">
-                  <a class="reel-cta" href="#about">View skills &amp; credentials →</a>
-                </div>
-              </div>
-            </article>
-
-            <!-- CARD 5: HIRE / CONTACT -->
-            <article class="reel-card">
-              <div class="reel-visual reel-visual-navy">
-                <div class="reel-ready-card">
-                  <span class="reel-artifact-kicker">Based in Chantilly, VA</span>
-                  <strong>Open to relocation across the US</strong>
-                  <p>B.S. Software Engineering · University of Bedfordshire · Dec 2026</p>
-                  <div class="reel-role-chips">
-                    <span>SWE</span>
-                    <span>Full-Stack</span>
-                    <span>Backend</span>
-                    <span>iOS</span>
-                    <span>Forward-Deployed</span>
+                <div class="reel-cred-stage" id="reel-cred-stage" aria-live="polite">
+                  <span class="reel-cred-badge" id="reel-cred-badge">Amazon Web Services · Verified</span>
+                  <strong id="reel-cred-title">AWS Solutions Architect — Associate</strong>
+                  <p id="reel-cred-sub">Issued Jun 2025 · Valid through Jun 2028 · Credential ID: 92619079…50b2</p>
+                  <div class="reel-cred-tags" id="reel-cred-tags">
+                    <span>VPC &amp; Networking</span><span>IAM &amp; Security</span><span>Docker &amp; CI/CD</span><span>PostgreSQL</span>
                   </div>
                 </div>
               </div>
               <div class="reel-copy">
-                <span class="reel-card-kicker">05 · Let's Work Together</span>
-                <h3>An engineer who talks to users and ships</h3>
-                <p>Whether scoping messy workflows with customers or shipping tested code across mobile, APIs, and cloud, I care about building reliable software people actually enjoy using.</p>
+                <span class="reel-card-kicker">04 · Verified Proof</span>
+                <h3>Cloud-certified, hackathon winner &amp; club president</h3>
+                <p>Toggle the tabs on the left to inspect my AWS Solutions Architect credential, Code for Good 1st-place build, and full-stack engineering toolkit.</p>
+                <div class="reel-card-foot">
+                  <a class="reel-cta" href="#about">Verify credentials &amp; full skills ↓</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- CARD 5: INTERACTIVE ROLE-FIT MATCHER + INSTANT ACTIONS -->
+            <article class="reel-card" data-card-index="4">
+              <div class="reel-visual reel-visual-navy">
+                <div class="reel-fit-box">
+                  <span class="reel-artifact-kicker">Hiring for a specific role? Tap one:</span>
+                  <div class="reel-fit-chips" role="group" aria-label="Select role to preview fit">
+                    <button type="button" class="reel-action-chip is-active" data-reel-role="swe" aria-pressed="true">SWE / Full-Stack</button>
+                    <button type="button" class="reel-action-chip" data-reel-role="fde" aria-pressed="false">Forward-Deployed</button>
+                    <button type="button" class="reel-action-chip" data-reel-role="backend" aria-pressed="false">Backend</button>
+                    <button type="button" class="reel-action-chip" data-reel-role="ios" aria-pressed="false">iOS / Mobile</button>
+                  </div>
+                  <p class="reel-fit-pitch" id="reel-fit-pitch">End-to-end builder across React, Spring Boot, Node.js, PostgreSQL, SwiftUI, Docker &amp; CI/CD — comfortable owning features from database to UI.</p>
+                  <span class="reel-fit-loc">Chantilly, VA · Open to US relocation · B.S. SE (Dec 2026)</span>
+                </div>
+              </div>
+              <div class="reel-copy">
+                <span class="reel-card-kicker">05 · Let's Talk</span>
+                <h3>Ready to ship with your team</h3>
+                <p>Pick your role on the left for a 1-sentence fit check, or grab my resume and reach out directly.</p>
                 <div class="reel-card-foot reel-card-actions">
                   <a class="btn btn-primary btn-sm" href="assets/saish-tiwari-resume.pdf" target="_blank" rel="noopener">Resume PDF ↗</a>
                   <a class="btn btn-secondary btn-sm" href="mailto:tiwarisaish381@gmail.com">Email me</a>
@@ -263,9 +302,25 @@
               </div>
             </article>
           </div>
+
+          <!-- Clickable Next-Card Peek Edge on Desktop -->
+          <button type="button" class="reel-peek-next" id="reel-peek-next" aria-label="Jump to next card">
+            <span class="peek-label">Next</span>
+            <strong id="reel-peek-title">Break Phoenix</strong>
+            <span class="peek-arrow" aria-hidden="true">→</span>
+          </button>
         </div>
 
-        <p class="reel-hint">Swipe, click arrows, or press ← → keys to browse.</p>
+        <div class="reel-bottom-bar">
+          <div class="reel-quick-tabs" role="group" aria-label="Jump to card">
+            <button type="button" class="reel-tab-pill is-active" data-reel-jump="0">01 Apps</button>
+            <button type="button" class="reel-tab-pill" data-reel-jump="1">02 Phoenix</button>
+            <button type="button" class="reel-tab-pill" data-reel-jump="2">03 Bojh AI</button>
+            <button type="button" class="reel-tab-pill" data-reel-jump="3">04 Proof</button>
+            <button type="button" class="reel-tab-pill" data-reel-jump="4">05 Role Fit</button>
+          </div>
+          <span class="reel-hint">Drag/swipe card or use ← → keys</span>
+        </div>
       </div>
     </section>
 

@@ -780,35 +780,6 @@ button, a, summary {
   color: var(--muted);
 }
 
-/* ---------------- EDITORIAL BENTO GRID ---------------- */
-.bento-section {
-  padding-top: 8px;
-}
-
-.bento-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 14px;
-}
-
-.bento-tile {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-md);
-  padding: 20px 22px;
-  text-decoration: none;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  box-shadow: var(--shadow-sm);
-  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
-}
-.bento-tile:hover {
-  transform: translateY(-2px);
-  border-color: var(--line-strong);
-  box-shadow: var(--shadow-md);
-}
-
 .bento-kicker {
   display: inline-block;
   font-family: var(--mono-font);
@@ -819,78 +790,7 @@ button, a, summary {
   color: var(--muted);
 }
 
-.bento-tile strong {
-  font-family: var(--heading);
-  font-size: 1.1875rem;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-  color: var(--ink);
-}
-.bento-tile p {
-  font-size: 0.875rem;
-  line-height: 1.5;
-  color: var(--muted);
-}
-
-.bento-navy {
-  background: var(--navy);
-  border-color: #24344C;
-}
-.bento-navy .bento-kicker {
-  color: #98B4C7;
-}
-.bento-navy strong {
-  color: #F2EFE7;
-}
-.bento-navy p {
-  color: #C8D9E6;
-}
-.bento-navy:hover {
-  border-color: #98B4C7;
-}
-
-.bento-tint {
-  background: var(--surface-subtle);
-}
-
-.bento-stack-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 6px;
-}
-.bento-link-cue {
-  font-size: 0.8125rem;
-  font-weight: 700;
-  color: var(--accent-text);
-}
-.bento-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-}
-.bento-pills span {
-  font-size: 0.8125rem;
-  font-weight: 700;
-  color: var(--ink);
-  background: var(--bg);
-  border: 1px solid var(--line);
-  padding: 5px 11px;
-  border-radius: 999px;
-}
-
-@media (min-width: 768px) {
-  .bento-grid {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-  }
-  .bento-span-3 { grid-column: span 3; }
-  .bento-span-4 { grid-column: span 4; }
-  .bento-span-5 { grid-column: span 5; }
-  .bento-span-8 { grid-column: span 8; }
-}
-
-/* ---------------- PROOF STRIP (LEGACY FALLBACK) ---------------- */
+/* ---------------- PROOF STRIP ---------------- */
 .proof-strip {
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);

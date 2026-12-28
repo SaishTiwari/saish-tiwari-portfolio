@@ -1939,9 +1939,38 @@ button, a, summary {
   color: var(--ink);
 }
 
+.course-highlights {
+  list-style: none;
+  padding: 0;
+  margin-top: 12px;
+  display: grid;
+  gap: 8px;
+}
+.course-highlights li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-subtle);
+  border: 1px solid var(--line);
+  font-size: 0.875rem;
+}
+.course-highlights span {
+  color: var(--body);
+  font-weight: 700;
+}
+.course-highlights strong {
+  font-family: var(--mono-font);
+  font-size: 0.8125rem;
+  color: var(--accent-text);
+  white-space: nowrap;
+}
+
 .skills-panel-head {
-  padding-bottom: 20px;
-  margin-bottom: 20px;
+  padding-bottom: 16px;
+  margin-bottom: 16px;
   border-bottom: 1px solid var(--line);
 }
 .skills-panel-head p {
@@ -1949,17 +1978,45 @@ button, a, summary {
   color: var(--muted);
 }
 
-.skills-groups {
+.skills-matrix {
   display: grid;
-  gap: 20px;
 }
 
-.skill-group dt {
+.skill-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4px;
+  padding-block: 11px;
+  border-bottom: 1px solid var(--line);
+}
+.skill-row:first-child {
+  padding-top: 0;
+}
+.skill-row:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.skill-row dt {
   font-family: var(--heading);
-  font-size: 1rem;
+  font-size: 0.8125rem;
   font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+.skill-row dd {
+  font-size: 0.9375rem;
+  line-height: 1.55;
   color: var(--ink);
-  margin-bottom: 10px;
+  font-weight: 400;
+}
+
+@media (min-width: 560px) {
+  .skill-row {
+    grid-template-columns: 152px minmax(0, 1fr);
+    gap: 14px;
+    align-items: baseline;
+  }
 }
 
 /* ---------------- CONTACT BAND (CALM DEEP NAVY FEATURE) ---------------- */

@@ -50,6 +50,111 @@
   window.addEventListener("resize", updateProgress, { passive: true });
   updateProgress();
 
+  /* ---------------- 30-SECOND SWIPEABLE PROFILE REEL ---------------- */
+  const reelShell = document.querySelector(".reel-shell");
+  const reelViewport = document.getElementById("reel-viewport");
+  const reelTrack = document.getElementById("reel-track");
+  const reelSegs = [...document.querySelectorAll(".reel-seg")];
+  const reelPrev = document.getElementById("reel-prev");
+  const reelNext = document.getElementById("reel-next");
+  const reelCounter = document.getElementById("reel-counter");
+  const reelPlayBtn = document.getElementById("reel-play-btn");
+  const reelPlayLabel = document.getElementById("reel-play-label");
+
+  if (reelTrack && reelSegs.length) {
+    const totalCards = reelSegs.length;
+    let reelIdx = 0;
+    let isPlaying = false;
+    let reelTimer = null;
+    let dragStartX = 0;
+    let isDragging = false;
+
+    const restartFillAnimation = () => {
+      if (!isPlaying) return;
+      reelShell?.classList.remove("is-playing");
+      void reelShell?.offsetWidth;
+      reelShell?.classList.add("is-playing");
+    };
+
+    const goToCard = (nextIdx, keepPlaying = isPlaying) => {
+      reelIdx = (nextIdx + totalCards) % totalCards;
+      reelTrack.style.transform = `translate3d(-${reelIdx * 100}%, 0, 0)`;
+      if (reelCounter) reelCounter.textContent = `${reelIdx + 1} / ${totalCards}`;
+      reelSegs.forEach((seg, i) => {
+        seg.classList.toggle("is-active", i === reelIdx);
+        seg.classList.toggle("is-done", i < reelIdx);
+        seg.setAttribute("aria-selected", String(i === reelIdx));
+      });
+      if (keepPlaying) {
+        restartFillAnimation();
+        window.clearTimeout(reelTimer);
+        reelTimer = window.setTimeout(() => goToCard(reelIdx + 1, true), 6000);
+      }
+    };
+
+    const setPlaying = (active) => {
+      isPlaying = active;
+      window.clearTimeout(reelTimer);
+      reelPlayBtn?.setAttribute("aria-pressed", String(active));
+      if (reelPlayLabel) reelPlayLabel.textContent = active ? "Pause tour" : "Play 30s tour";
+      if (active) {
+        restartFillAnimation();
+        reelTimer = window.setTimeout(() => goToCard(reelIdx + 1, true), 6000);
+        announce("Playing 30-second profile tour");
+      } else {
+        reelShell?.classList.remove("is-playing");
+      }
+    };
+
+    reelPrev?.addEventListener("click", () => {
+      setPlaying(false);
+      goToCard(reelIdx - 1, false);
+    });
+    reelNext?.addEventListener("click", () => {
+      setPlaying(false);
+      goToCard(reelIdx + 1, false);
+    });
+    reelSegs.forEach((seg) => {
+      seg.addEventListener("click", () => {
+        setPlaying(false);
+        goToCard(Number(seg.dataset.reelIdx), false);
+      });
+    });
+    reelPlayBtn?.addEventListener("click", () => setPlaying(!isPlaying));
+
+    reelViewport?.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        setPlaying(false);
+        goToCard(reelIdx - 1, false);
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        setPlaying(false);
+        goToCard(reelIdx + 1, false);
+      }
+    });
+
+    reelViewport?.addEventListener("pointerdown", (e) => {
+      if (e.target.closest("a, button")) return;
+      isDragging = true;
+      dragStartX = e.clientX;
+    });
+    reelViewport?.addEventListener("pointerup", (e) => {
+      if (!isDragging) return;
+      isDragging = false;
+      const dx = e.clientX - dragStartX;
+      if (Math.abs(dx) > 44) {
+        setPlaying(false);
+        goToCard(dx > 0 ? reelIdx - 1 : reelIdx + 1, false);
+      }
+    });
+    reelViewport?.addEventListener("pointercancel", () => {
+      isDragging = false;
+    });
+
+    goToCard(0, false);
+  }
+
   /* ---------------- HERO CLIENT APP SWITCHER ---------------- */
   const clientApps = {
     csd: {

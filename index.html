@@ -116,25 +116,156 @@
       </figure>
     </section>
 
-    <!-- 2. PROOF STRIP -->
-    <section class="proof-strip" aria-label="Career highlights">
-      <div class="shell proof-grid">
-        <a class="proof-item" href="#experience">
-          <strong>2+ years</strong>
-          <span>Shipped 3 client apps at CoreDreams</span>
-        </a>
-        <a class="proof-item" href="#certification">
-          <strong>AWS Certified</strong>
-          <span>Solutions Architect — Associate</span>
-        </a>
-        <a class="proof-item" href="https://central.sonatype.com/artifact/io.github.saishtiwari/phoenix-core" target="_blank" rel="noopener">
-          <strong>Phoenix on Maven Central</strong>
-          <span>Published Java 21 library</span>
-        </a>
-        <a class="proof-item" href="#leadership">
-          <strong>Code for Good</strong>
-          <span>1st-place hackathon winner</span>
-        </a>
+    <!-- 2. 30-SECOND INTERACTIVE PROFILE REEL -->
+    <section class="shell reel-section" id="highlights" aria-labelledby="reel-heading">
+      <div class="reel-shell" data-reveal>
+        <div class="reel-topbar">
+          <div class="reel-title-group">
+            <span class="reel-pill">30-sec tour</span>
+            <h2 id="reel-heading">My profile in 5 swipeable cards</h2>
+          </div>
+          <div class="reel-controls">
+            <button type="button" class="reel-play-btn" id="reel-play-btn" aria-pressed="false">
+              <span class="play-dot" aria-hidden="true"></span>
+              <span id="reel-play-label">Play 30s tour</span>
+            </button>
+            <div class="reel-arrows">
+              <button type="button" class="reel-nav-btn" id="reel-prev" aria-label="Previous card">
+                <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg>
+              </button>
+              <span class="reel-counter" id="reel-counter" aria-live="polite">1 / 5</span>
+              <button type="button" class="reel-nav-btn" id="reel-next" aria-label="Next card">
+                <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Story-style segmented progress bar -->
+        <div class="reel-progress" role="tablist" aria-label="Choose overview card">
+          <button type="button" class="reel-seg is-active" data-reel-idx="0" role="tab" aria-selected="true" aria-label="Card 1: Commercial apps"><span></span></button>
+          <button type="button" class="reel-seg" data-reel-idx="1" role="tab" aria-selected="false" aria-label="Card 2: Phoenix open source"><span></span></button>
+          <button type="button" class="reel-seg" data-reel-idx="2" role="tab" aria-selected="false" aria-label="Card 3: Bojh logistics app"><span></span></button>
+          <button type="button" class="reel-seg" data-reel-idx="3" role="tab" aria-selected="false" aria-label="Card 4: AWS and Hackathon"><span></span></button>
+          <button type="button" class="reel-seg" data-reel-idx="4" role="tab" aria-selected="false" aria-label="Card 5: Ready to hire"><span></span></button>
+        </div>
+
+        <!-- Swipeable Viewport -->
+        <div class="reel-viewport" id="reel-viewport" tabindex="0" aria-roledescription="carousel" aria-label="30-second profile highlights">
+          <div class="reel-track" id="reel-track">
+            <!-- CARD 1: COREDREAMS -->
+            <article class="reel-card">
+              <div class="reel-visual reel-visual-apps">
+                <div class="mini-app-fan">
+                  <img src="assets/csd-profile.jpg" alt="Connect Smart Drive app screen" width="180" height="390" loading="lazy" decoding="async">
+                  <img src="assets/slyyk-vehicle.webp" alt="SLYYK app screen" width="180" height="390" loading="lazy" decoding="async">
+                  <img src="assets/amheer-vehicle.webp" alt="Amheer app screen" width="180" height="390" loading="lazy" decoding="async">
+                </div>
+                <span class="reel-visual-tag">Australia · France · UK</span>
+              </div>
+              <div class="reel-copy">
+                <span class="reel-card-kicker">01 · Client Delivery</span>
+                <h3>2+ years shipping commercial iOS apps</h3>
+                <p>Partnered directly with international clients at CoreDreams Innovation to ship Connect Smart Drive, SLYYK, and Amheer — from discovery calls and Jira sprints to SwiftUI features and App Store releases.</p>
+                <div class="reel-card-foot">
+                  <a class="reel-cta" href="#experience">Explore work experience →</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- CARD 2: PHOENIX -->
+            <article class="reel-card">
+              <div class="reel-visual reel-visual-navy">
+                <div class="reel-artifact-card">
+                  <span class="reel-artifact-kicker">Maven Central · v1.0.1</span>
+                  <code>io.github.saishtiwari:phoenix-core</code>
+                  <div class="reel-mini-metrics">
+                    <div><strong>1,057</strong><span>JUnit tests</span></div>
+                    <div><strong>Java 21</strong><span>Spring Boot</span></div>
+                    <div><strong>CI/CD</strong><span>GitHub Actions</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="reel-copy">
+                <span class="reel-card-kicker">02 · Distributed Systems</span>
+                <h3>Published a self-healing Java library</h3>
+                <p>Built Phoenix for my final-year capstone to distinguish transient slowdowns from real outages before applying circuit breakers, restarts, or traffic rerouting — verified with 1,057 automated tests.</p>
+                <div class="reel-card-foot">
+                  <a class="reel-cta" href="#phoenix">Watch live recovery visual →</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- CARD 3: BOJH -->
+            <article class="reel-card">
+              <div class="reel-visual reel-visual-photo">
+                <img src="assets/bojh-live-ai.jpg" alt="Bojh Kathmandu delivery app with Nepali booking parser" width="1400" height="933" loading="lazy" decoding="async">
+              </div>
+              <div class="reel-copy">
+                <span class="reel-card-kicker">03 · Full-Stack &amp; AI</span>
+                <h3>Built an on-demand freight app for Kathmandu</h3>
+                <p>Led backend engineering for Bojh (Node.js, MongoDB, Firebase, Socket.IO) and added GPT-4o-mini parsing to turn Romanized Nepali shopkeeper messages into structured truck bookings.</p>
+                <div class="reel-card-foot">
+                  <a class="reel-cta" href="#bojh">Try the Nepali booking card →</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- CARD 4: AWS + HACKATHON -->
+            <article class="reel-card">
+              <div class="reel-visual reel-visual-creds">
+                <div class="cred-mini-tile is-dark">
+                  <span class="cred-mini-tag">AWS Certified</span>
+                  <strong>Solutions Architect — Associate</strong>
+                  <small>Verified Jun 2025 – Jun 2028</small>
+                </div>
+                <div class="cred-mini-tile">
+                  <span class="cred-mini-tag">1st Place Winner</span>
+                  <strong>Code for Good Hackathon</strong>
+                  <small>President · Computer &amp; Robotics Club</small>
+                </div>
+              </div>
+              <div class="reel-copy">
+                <span class="reel-card-kicker">04 · Cloud &amp; Leadership</span>
+                <h3>AWS certified, hackathon winner &amp; full-stack</h3>
+                <p>Comfortable across cloud architecture, Spring Boot, React, Node.js, PostgreSQL, SwiftUI, and Docker — plus leading teams from college hackathons to 15-person commercial delivery squads.</p>
+                <div class="reel-card-foot">
+                  <a class="reel-cta" href="#about">View skills &amp; credentials →</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- CARD 5: HIRE / CONTACT -->
+            <article class="reel-card">
+              <div class="reel-visual reel-visual-navy">
+                <div class="reel-ready-card">
+                  <span class="reel-artifact-kicker">Based in Chantilly, VA</span>
+                  <strong>Open to relocation across the US</strong>
+                  <p>B.S. Software Engineering · University of Bedfordshire · Dec 2026</p>
+                  <div class="reel-role-chips">
+                    <span>SWE</span>
+                    <span>Full-Stack</span>
+                    <span>Backend</span>
+                    <span>iOS</span>
+                    <span>Forward-Deployed</span>
+                  </div>
+                </div>
+              </div>
+              <div class="reel-copy">
+                <span class="reel-card-kicker">05 · Let's Work Together</span>
+                <h3>An engineer who talks to users and ships</h3>
+                <p>Whether scoping messy workflows with customers or shipping tested code across mobile, APIs, and cloud, I care about building reliable software people actually enjoy using.</p>
+                <div class="reel-card-foot reel-card-actions">
+                  <a class="btn btn-primary btn-sm" href="assets/saish-tiwari-resume.pdf" target="_blank" rel="noopener">Resume PDF ↗</a>
+                  <a class="btn btn-secondary btn-sm" href="mailto:tiwarisaish381@gmail.com">Email me</a>
+                  <button type="button" class="copy-chip" data-copy="tiwarisaish381@gmail.com">Copy email</button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <p class="reel-hint">Swipe, click arrows, or press ← → keys to browse.</p>
       </div>
     </section>
 
